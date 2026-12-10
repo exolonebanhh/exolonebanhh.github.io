@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maison Mone — ERD dan SSD · Prototipe Final (Revisi)</title>
+<meta name="description" content="ERD dan System Sequence Diagram platform booking MUA Maison Mone, revisi dari dokumen versi awal sesuai prototipe final."/>
+<meta name="theme-color" content="#ff3d1c"/>
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,500;1,600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+<script type="module">
+import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+mermaid.initialize({
+  startOnLoad: false,
+  theme: "base",
+  darkMode: true,
+  look: "classic",
+  themeVariables: {
+    background: "#131214",
+    fontFamily: "Space Grotesk, sans-serif",
+    fontSize: "14px",
+    primaryColor: "#211d22",
+    primaryBorderColor: "#ff3d1c",
+    primaryTextColor: "#f2ede2",
+    secondaryColor: "#26232a",
+    secondaryBorderColor: "#ff3d1c",
+    secondaryTextColor: "#f2ede2",
+    tertiaryColor: "#1a171a",
+    tertiaryTextColor: "#f2ede2",
+    lineColor: "#f2ede2",
+    textColor: "#f2ede2",
+    mainBkg: "#211d22",
+    nodeBorder: "#ff3d1c",
+    clusterBkg: "#1a171a",
+    edgeLabelBackground: "#131214",
+    actorBkg: "#211d22",
+    actorBorder: "#ff3d1c",
+    actorTextColor: "#f2ede2",
+    actorLineColor: "rgba(242,237,226,.35)",
+    signalColor: "#f2ede2",
+    signalTextColor: "#f2ede2",
+    labelBoxBkgColor: "#211d22",
+    labelBoxBorderColor: "#ff3d1c",
+    labelTextColor: "#f2ede2",
+    loopTextColor: "#f2ede2",
+    noteBkgColor: "#332325",
+    noteBorderColor: "#ff3d1c",
+    noteTextColor: "#f2ede2",
+    activationBkgColor: "#332325",
+    activationBorderColor: "#ff3d1c",
+    attributeBackgroundColorOdd: "#1e1b1e",
+    attributeBackgroundColorEven: "#181519"
+  },
+  er: { useMaxWidth: false },
+  sequence: { useMaxWidth: true, mirrorActors: false, actorMargin: 90, messageMargin: 38, boxMargin: 8 }
+});
+function done() { window.__mermaidDone = true; document.dispatchEvent(new Event("mermaid:done")); }
+mermaid.run().then(done, done);
+</script>
+<style>  :root {
+    --red: #ff3d1c;
+    --cream: #f2ede2;
+    --dark: #131214;
+    --ink: #161311;
+    --panel: #1a171a;
+    --panel2: #211d22;
+    --line: rgba(242, 237, 226, .14);
+    --line-cream: rgba(242, 237, 226, .25);
+    --muted: rgba(242, 237, 226, .62);
+    --text: rgba(242, 237, 226, .84);
+    --good: #5eea9a;
+    --note: #ffc857;
+    --design: #b9a2ff;
+    --bad: #ff6a4d;
+    --display: "Anton", "Arial Narrow", Impact, sans-serif;
+    --serif: "Playfair Display", Georgia, serif;
+    --body: "Space Grotesk", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 62px; }
+  body { background: var(--dark); color: var(--cream); font-family: var(--body); margin: 0; font-size: 15px; line-height: 1.65; }
+  ::selection { background: var(--red); color: var(--ink); }
+
+  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E"); }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--red); z-index: 60; }
+
+  .nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px;
+    padding: 10px clamp(14px, 3vw, 32px); background: rgba(19, 18, 20, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .brand { flex: 0 0 auto; font-family: var(--display); letter-spacing: .08em; font-size: 16px; color: var(--cream); margin-right: 8px; white-space: nowrap; }
+  .nav .brand b { color: var(--red); font-weight: 400; }
+  .nav__links { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 3px 0;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%); }
+  .nav__links.end { -webkit-mask-image: none; mask-image: none; }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 11.5px; font-weight: 500; letter-spacing: .04em; color: var(--muted); text-decoration: none; white-space: nowrap; flex: 0 0 auto;
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; transition: background .2s, color .2s, border-color .2s; }
+  .nav a:hover { color: var(--ink); background: var(--red); border-color: var(--red); }
+  .nav a.on { color: var(--ink); background: var(--red); border-color: var(--red); }
+
+  .hero { background: var(--red); color: var(--ink); padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 64px); border-bottom: 1px solid var(--line-cream); }
+  .hero .kicker { font-weight: 700; letter-spacing: .22em; font-size: 12px; text-transform: uppercase; margin: 0 0 18px; }
+  .hero h1 { font-family: var(--display); font-size: clamp(56px, 11vw, 150px); line-height: .95; margin: 0; letter-spacing: .01em; }
+  .hero h1 .star { color: var(--cream); }
+  .hero .sub { font-family: var(--serif); font-style: italic; font-size: clamp(16px, 2.4vw, 24px); margin: 18px 0 4px; }
+  .hero .ref { font-size: 13px; opacity: .85; margin: 0; }
+  .hero .ref a { color: var(--ink); }
+  .hero .ref a:hover { color: var(--cream); }
+  .hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .hero .chips span { font-size: 12px; font-weight: 600; border: 1.5px solid rgba(22, 19, 17, .45); border-radius: 999px; padding: 6px 14px; }
+  .hero .chips b { font-weight: 700; }
+
+  .marquee { overflow: hidden; background: var(--ink); border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .marquee__track { display: flex; width: max-content; animation: mq 28s linear infinite; }
+  .marquee__group { display: flex; white-space: nowrap; font-family: var(--display); font-size: 18px; letter-spacing: .12em; color: var(--cream); }
+  .marquee__group i { font-style: normal; color: var(--red); padding: 0 16px; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  main { max-width: 1160px; margin: 0 auto; padding: 34px 18px 90px; }
+  section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px clamp(18px, 3vw, 32px); margin: 26px 0; }
+  .eyebrow { font-family: var(--display); color: var(--red); letter-spacing: .24em; font-size: 14px; margin: 0 0 10px; text-transform: uppercase; }
+  .statement { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 3vw, 27px); margin: 0 0 14px; }
+  h3 { font-size: 15px; font-weight: 700; letter-spacing: .02em; margin: 28px 0 8px; }
+  h3 .num { color: var(--red); font-family: var(--display); font-weight: 400; letter-spacing: .1em; margin-right: 6px; }
+  h3.ssd { font-size: 18px; margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  p { font-size: 13.5px; color: var(--muted); }
+  p b { color: var(--cream); }
+  .lead { color: var(--text); font-size: 14px; }
+  .meta p { margin: 3px 0; font-size: 13px; color: rgba(242, 237, 226, .78); }
+  .meta b { color: var(--cream); }
+  .desc { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+  .tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; border: 1px solid; white-space: nowrap; }
+  .tag.ok { color: var(--good); border-color: rgba(94, 234, 154, .45); background: rgba(94, 234, 154, .1); }
+  .tag.warn { color: var(--note); border-color: rgba(255, 200, 87, .45); background: rgba(255, 200, 87, .1); }
+  .tag.bad { color: var(--bad); border-color: rgba(255, 106, 77, .5); background: rgba(255, 106, 77, .12); }
+  .tag.info { color: var(--design); border-color: rgba(185, 162, 255, .45); background: rgba(185, 162, 255, .1); }
+  .tag.mute { color: var(--muted); border-color: var(--line-cream); background: rgba(242, 237, 226, .06); }
+  .tag.small { font-size: 9.5px; padding: 1px 7px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); color: var(--red); text-transform: uppercase; font-size: 11px; letter-spacing: .12em; }
+  tbody tr:hover td { background: rgba(255, 61, 28, .06); }
+  td.c { text-align: center; white-space: nowrap; }
+  td { overflow-wrap: anywhere; }
+  td.c, td.nowrap { overflow-wrap: normal; }
+  .tw { overflow-x: auto; }
+  code { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 11.5px; }
+  td code { overflow-wrap: anywhere; }
+  .key { background: rgba(255, 61, 28, .16); color: var(--red); border: 1px solid rgba(255, 61, 28, .4); border-radius: 5px; padding: 0 6px; font-size: 10.5px; font-weight: 700; margin-left: 6px; }
+
+  .entities { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin: 14px 0 6px; }
+  .entity { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .entity h4 { margin: 0 0 4px; font-size: 14px; }
+  .entity table { margin-top: 6px; background: var(--panel); }
+  .entity th, .entity td { padding: 4px 8px; font-size: 12px; }
+  .entity td:first-child { width: 86px; white-space: nowrap; overflow-wrap: normal; }
+  .entity.wide { grid-column: 1 / -1; }
+  .entity.wide table tbody tr { display: table-row; }
+
+  .btn { font-family: var(--body); font-size: 12.5px; font-weight: 600; color: var(--cream); background: transparent; border: 1px solid var(--line-cream); border-radius: 999px; padding: 5px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn:hover, .btn[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--ink); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 8px; }
+  .toolbar p { margin: 0; }
+
+  pre.mermaid { background: var(--panel2); display: flex; align-items: flex-start; justify-content: center; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 14px; padding: 14px 8px; overflow-x: auto; }
+  pre.mermaid.scroll { max-height: 82vh; overflow: auto; justify-content: flex-start; }
+  pre.mermaid.erd { max-height: 84vh; overflow: auto; justify-content: flex-start; }
+  pre.mermaid.erd svg { flex: 0 0 auto; max-width: none; zoom: var(--z, 1); }
+  pre.mermaid.erd.fit { justify-content: center; }
+  pre.mermaid.erd.fit svg { zoom: 1; max-width: 100%; height: auto; }
+  .erdview { margin: 18px 0 4px; }
+  .erdview h4 { margin: 0 0 4px; font-size: 14.5px; }
+  .erdview h4 .num { color: var(--red); font-family: var(--display); font-weight: 400; letter-spacing: .1em; margin-right: 6px; }
+  .erdview > p { margin: 0; }
+  .zoomval { min-width: 44px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--cream); }
+  pre.mermaid svg g.row-rect-odd path { fill: #1e1b1e !important; stroke: none !important; }
+  pre.mermaid svg g.row-rect-even path { fill: #181519 !important; stroke: none !important; }
+  pre.mermaid svg .entityBox { fill: #1a171a !important; }
+  pre.mermaid svg .entityLabel, pre.mermaid svg .attribute-name, pre.mermaid svg .attribute-type,
+  pre.mermaid svg .attribute-keys, pre.mermaid svg .attribute-comment { fill: #f2ede2 !important; }
+  pre.mermaid svg .divider { stroke: rgba(255, 61, 28, .55) !important; }
+
+  .rules { margin: 8px 0 0; padding-left: 20px; }
+  .rules li { font-size: 13.5px; margin: 7px 0; color: var(--text); }
+  .rules li::marker { color: var(--red); }
+  .rules li b { color: var(--cream); }
+  .notes { margin: 10px 0 0; padding: 10px 14px 10px 30px; background: var(--panel2); border: 1px solid var(--line); border-left: 4px solid var(--design); border-radius: 12px; }
+  .notes li { font-size: 13px; margin: 4px 0; color: var(--text); }
+  .notes li::marker { color: var(--design); }
+  .actors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .actors span { font-size: 12px; font-weight: 600; border: 1px solid var(--line-cream); border-radius: 999px; padding: 5px 12px; }
+  .actors i { font-style: normal; color: var(--red); margin-right: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+  .legend p { margin: 0; }
+
+  footer { background: var(--ink); border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 12px; padding: 26px; }
+  footer .star { color: var(--red); }
+
+  @media (max-width: 900px) {
+    .entities { grid-template-columns: 1fr; }
+    .nav .brand { display: none; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .grain, .progress, .nav, .marquee, .btn { display: none !important; }
+    .hero { background: #fff; color: #111; border-bottom: 2px solid #111; }
+    .hero h1 .star { color: #a02000; }
+    section.card, .entity, .notes { background: #fff; }
+    section.card { border: none; break-inside: avoid; }
+    p, .meta p, .rules li, .notes li { color: #333; }
+    th { background: #f5f5f5; color: #a02000; }
+    th, td { border-color: #ddd; }
+    .statement, h3, h4, p b { color: #111; }
+    code { background: #f5f5f5; color: #111; border-color: #ddd; }
+    .tag.ok, .tag.warn, .tag.bad, .tag.info, .tag.mute { color: #333; background: #f5f5f5; border-color: #999; }
+    h3 .num, .eyebrow { color: #a02000; }
+    pre.mermaid { background: #fff; border: 1px solid #ddd; max-height: none; overflow: visible; }
+  }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav"><span class="brand">MAISON MONE <b>&#10022;</b> ERD&middot;SSD</span><div class="nav__links"><a href="#erd" data-sec="erd">ERD</a><a href="#ssd-1" data-sec="ssd-1">SSD-1 Login</a><a href="#ssd-2" data-sec="ssd-2">SSD-2 Cari &amp; Profil MUA</a><a href="#ssd-3" data-sec="ssd-3">SSD-3 Booking</a><a href="#ssd-4" data-sec="ssd-4">SSD-4 Respons MUA</a><a href="#ssd-5" data-sec="ssd-5">SSD-5 Bayar DP</a><a href="#ssd-6" data-sec="ssd-6">SSD-6 Timeout</a><a href="#ssd-7" data-sec="ssd-7">SSD-7 Reschedule</a><a href="#ssd-8" data-sec="ssd-8">SSD-8 Pembatalan</a><a href="#ssd-9" data-sec="ssd-9">SSD-9 Chat</a><a href="#ssd-10" data-sec="ssd-10">SSD-10 Tiket CS</a><a href="#ssd-11" data-sec="ssd-11">SSD-11 SOP CS</a><a href="#ssd-12" data-sec="ssd-12">SSD-12 Selesai &amp; Pelunasan</a><a href="#ssd-13" data-sec="ssd-13">SSD-13 Registrasi</a><a href="#ssd-14" data-sec="ssd-14">SSD-14 Verifikasi MUA</a><a href="#catatan" data-sec="catatan">Catatan Batas</a><a href="#revisi" data-sec="revisi">Catatan Revisi</a></div></header><section class="hero"><p class="kicker">Perancangan Sistem &#10022; 2026 — Prototype Booking MUA</p><h1>ERD <span class="star">&#10022;</span> SSD</h1><p class="sub">Entity Relationship &amp; System Sequence Diagram — <em>Platform Booking Makeup Artist</em></p><p class="ref">Acuan: <b>insyaallah final.html</b> (9 Des 2026) — revisi dokumen versi awal sesuai hasil audit &#183; <a href="audit-erd-ssd-kelompok.html">Hasil audit</a> &#183; <a href="./">Prototipe</a></p><div class="chips"><span><b>16</b> Entitas</span><span><b>20</b> Relasi</span><span><b>14</b> Skenario SSD</span><span>Sesi <b>07 &#183; 10 &#183; 13</b></span><span>DP <b>30%</b> &#183; Escrow &#183; Komisi <b>10%</b></span></div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee__track"><div class="marquee__group"><span>ENTITY RELATIONSHIP</span><i>&#10022;</i><span>SYSTEM SEQUENCE</span><i>&#10022;</i><span>MAISON MONE</span><i>&#10022;</i><span>PROTOTIPE FINAL</span><i>&#10022;</i><span>16 ENTITAS</span><i>&#10022;</i><span>20 RELASI</span><i>&#10022;</i><span>14 SKENARIO</span><i>&#10022;</i><span>REVISI</span><i>&#10022;</i><span></span></div><div class="marquee__group"><span>ENTITY RELATIONSHIP</span><i>&#10022;</i><span>SYSTEM SEQUENCE</span><i>&#10022;</i><span>MAISON MONE</span><i>&#10022;</i><span>PROTOTIPE FINAL</span><i>&#10022;</i><span>16 ENTITAS</span><i>&#10022;</i><span>20 RELASI</span><i>&#10022;</i><span>14 SKENARIO</span><i>&#10022;</i><span>REVISI</span><i>&#10022;</i><span></span></div></div></div>
+<main>
+<section class="card" id="erd"><p class="eyebrow">01 &#10022; Entity Relationship Diagram</p><p class="statement">Struktur data sistem — entitas, atribut, relasi, kardinalitas.</p><p class="lead">ERD ini memodelkan struktur data <b>sesuai prototipe final</b> — nama field persis seperti di kode (<code>customerId</code>, <code>paymentStatus</code>, dst.), termasuk field snapshot (<code>customerName</code>, <code>muaName</code>, <code>muaPhoto</code> pada booking; <code>bookingSnapshot</code> pada tiket).</p><p>Array yang berisi objek (<code>services[]</code>, <code>portfolio[]</code>, <code>rescheduleHistory[]</code>, <code>attachments[]</code>, <code>timeline[]</code>) digambarkan sebagai entitas terpisah; bila anggotanya tidak punya penanda sendiri, atribut <code>id</code> ditambahkan sebagai kunci buatan. Array nilai sederhana (<code>specializations</code>, <code>availableDates</code>, <code>serviceAreas</code>) tetap menjadi atribut multivalue. 3 dari 16 entitas serta 12 atribut ditandai <span class="tag info small">rancangan</span> karena dibutuhkan sistem nyata tetapi belum disimpan oleh prototipe.</p><h3><span class="num">1.1</span>Diagram ERD (notasi Crow&rsquo;s Foot)</h3><p>Dengan 16 entitas, satu diagram utuh menjadi terlalu besar untuk dibaca. Karena itu ERD dibagi menjadi <b>3 tampilan</b>; setiap entitas tampil dengan seluruh atributnya di tepat satu tampilan, sedangkan di tampilan lain ia hanya ditampilkan sebagai kotak kunci. Daftar lengkap relasi ada pada bagian 1.3.</p><div class="legend"><span><span class="tag info small">rancangan</span></span><span><span class="tag mute small">turunan</span></span><p><span class="key" style="margin-left:0">PK</span> kunci utama &nbsp; <span class="key" style="margin-left:0">FK</span> kunci asing &nbsp; <span class="key" style="margin-left:0">UK</span> unik</p></div><div class="erdview"><h4><span class="num">1.1.a</span>Diagram 1 &middot; Katalog, profil MUA, dan booking</h4><p>Profil MUA beserta layanan, sertifikat, portofolio, dan riwayat jadwal, dihubungkan ke booking milik customer.</p><div class="toolbar"><button class="btn" type="button" data-zoom="out" aria-label="Perkecil">&#8722;</button><span class="zoomval" aria-live="polite">100%</span><button class="btn" type="button" data-zoom="in" aria-label="Perbesar">+</button><button class="btn" type="button" data-zoom="fit">Pas lebar</button><p>Ukuran asli. Gulir di dalam kotak, atau perbesar dan perkecil.</p></div><pre class="mermaid erd" id="erd-katalog">
+erDiagram
+  CUSTOMER {
+    varchar id PK "mis. c1..c15"
+    varchar name "nama lengkap"
+    varchar email UK "email akun, dipakai untuk login dan lupa password (rancangan)"
+    varchar phone "nomor HP atau WA"
+    varchar password "isian registrasi dan login (rancangan)"
+  }
+  MUA {
+    varchar id PK "mis. m1..m8"
+    varchar name "nama profesional"
+    varchar email UK "wajib unik, dipakai login MUA (rancangan)"
+    varchar phone "nomor HP atau WA"
+    varchar city "domisili"
+    varchar photo "URL foto profil"
+    varchar password "isian registrasi dan login (rancangan)"
+    varchar ktpPhoto "URL foto KTP, wajib saat mendaftar (rancangan)"
+    varchar specializations "multivalue, mis. Bridal, Natural, Editorial, Party, Photoshoot"
+    text bio "deskripsi profil"
+    decimal rating "statis di prototipe, tanpa data ulasan"
+    int reviewCount "statis di prototipe"
+    decimal priceMin "harga awal di katalog"
+    decimal priceMax "batas atas harga layanan"
+    boolean studioService "workLocation.modes: melayani di studio"
+    boolean homeService "workLocation.modes: home service"
+    varchar studioAddress "wajib bila studioService benar"
+    varchar serviceAreas "multivalue kota, wajib bila homeService benar"
+    date availableDates "multivalue, tanggal yang dilayani"
+    boolean termsAgreed "centang syarat dan ketentuan saat mendaftar (rancangan)"
+    boolean offAppDisclaimerAgreed "centang peringatan transaksi luar aplikasi (rancangan)"
+    boolean verified "badge Verified pada profil"
+    varchar verificationStatus "pending / approved / rejected"
+  }
+  SERTIFIKAT {
+    varchar id PK "kunci buatan"
+    varchar mua_id FK "unik, satu MUA satu sertifikat"
+    varchar name "nama sertifikat atau kursus"
+    varchar issuer "lembaga penerbit"
+    int year "tahun sertifikat"
+    varchar file "unggahan JPG, PNG, atau PDF saat mendaftar (rancangan)"
+  }
+  PORTFOLIO {
+    varchar id PK "kunci buatan"
+    varchar mua_id FK "pemilik portofolio"
+    varchar url "URL foto, maksimal 9 saat mendaftar"
+  }
+  LAYANAN {
+    varchar id PK "mis. s1..s4 per MUA"
+    varchar mua_id FK "pemilik layanan"
+    varchar name "mis. Bridal Makeup"
+    varchar duration "label durasi, mis. 2.5 jam"
+    decimal durationH "durasi dalam jam, dibaca dari label duration (turunan)"
+    decimal price "harga layanan"
+  }
+  BOOKING {
+    varchar id PK "b-timestamp untuk booking baru"
+    varchar customerId FK "pemesan"
+    varchar muaId FK "MUA penerima"
+    varchar customerName "snapshot nama customer"
+    varchar muaName "snapshot nama MUA"
+    varchar muaPhoto "snapshot foto MUA"
+    date date "tanggal layanan"
+    varchar time "jam mulai sesi: 07:00, 10:00, atau 13:00"
+    varchar serviceName "snapshot nama layanan"
+    decimal durationH "jumlah jam layanan"
+    decimal price "snapshot harga layanan"
+    varchar status "pending-mua / accepted / upcoming / completed / cancelled"
+    varchar paymentStatus "not-required / pending / dp-paid / paid / expired / failed / refund / forfeited / none"
+    varchar location "teks lokasi gabungan"
+    varchar locationType "home / studio"
+    varchar locationCity "kota layanan"
+    datetime requestDeadline "tenggat respons MUA, 6 jam sejak permintaan dibuat"
+    datetime paymentDeadline "tenggat bayar DP, 6 jam sejak MUA menerima"
+    decimal rescheduleFee "akumulasi biaya reschedule, dimulai dari 0"
+    varchar cancelReason "customer / mua / mua-timeout / auto-expired / cs-noshow"
+    datetime cancelledAt "waktu pembatalan"
+    decimal refundAmount "nominal DP yang dikembalikan"
+    decimal forfeitAmount "nominal DP yang hangus"
+    varchar replacedFrom "nama MUA asli bila diganti oleh CS"
+  }
+  RESCHEDULE {
+    varchar id PK "kunci buatan"
+    varchar booking_id FK "booking yang jadwalnya diubah"
+    date fromDate "jadwal lama"
+    varchar fromTime "sesi lama"
+    date toDate "jadwal baru"
+    varchar toTime "sesi baru"
+    decimal fee "biaya reschedule, 0 bila gratis"
+    varchar tier "free / fee"
+    varchar by "customer / cs"
+    datetime at "waktu perubahan"
+  }
+  CUSTOMER ||--o{ BOOKING : "membuat"
+  MUA ||--o{ BOOKING : "menerima"
+  MUA ||--o{ LAYANAN : "menawarkan"
+  MUA ||--|| SERTIFIKAT : "melampirkan"
+  MUA ||--o{ PORTFOLIO : "menampilkan"
+  BOOKING ||--o{ RESCHEDULE : "mencatat"
+</pre></div><div class="erdview"><h4><span class="num">1.1.b</span>Diagram 2 &middot; Pembayaran, voucher, dan pencairan</h4><p>Setiap transaksi pada booking, pemakaian voucher, dan pencairan dana ke MUA.</p><div class="toolbar"><button class="btn" type="button" data-zoom="out" aria-label="Perkecil">&#8722;</button><span class="zoomval" aria-live="polite">100%</span><button class="btn" type="button" data-zoom="in" aria-label="Perbesar">+</button><button class="btn" type="button" data-zoom="fit">Pas lebar</button><p>Ukuran asli. Gulir di dalam kotak, atau perbesar dan perkecil.</p></div><pre class="mermaid erd" id="erd-dana">
+erDiagram
+  PEMBAYARAN {
+    varchar id PK ""
+    varchar booking_id FK "booking yang dibayar"
+    varchar voucher_kode FK "opsional"
+    varchar jenis "dp / pelunasan / refund"
+    varchar metode "Virtual Account, QRIS, atau e-wallet"
+    decimal jumlah "nominal dibayar setelah potongan voucher"
+    decimal potonganVoucher "ditanggung platform"
+    varchar status "berhasil / gagal"
+    varchar invoiceNumber "MM-kodebooking-DP atau MM-kodebooking-FULL"
+    varchar gatewayRef "referensi transaksi, mis. PG-240188"
+    datetime dibayarPada ""
+  }
+  VOUCHER {
+    varchar kode PK "MAISONBARU atau KOMPEN-1234"
+    varchar jenis "promo / kompensasi"
+    decimal nominal "25000 untuk promo, 50000 atau 100000 untuk kompensasi"
+    varchar deskripsi "keterangan voucher"
+    varchar customer_id FK "pemilik voucher kompensasi, kosong untuk promo umum"
+    varchar tiket_id FK "tiket sumber kompensasi, opsional"
+  }
+  PENCAIRAN {
+    varchar id PK ""
+    varchar booking_id FK "unik, satu pencairan per booking"
+    decimal komisi "10 persen dari harga layanan"
+    decimal jumlahBersih "harga layanan dikurangi komisi"
+    varchar status "ditahan / dicairkan"
+    datetime dicairPada "kosong selama dana masih ditahan"
+  }
+  BOOKING {
+    varchar id PK "ringkas, lengkap di Diagram 1"
+    varchar customerId FK "pemesan"
+    varchar muaId FK "MUA penerima"
+  }
+  CUSTOMER {
+    varchar id PK "ringkas, lengkap di Diagram 1"
+    varchar email UK "email akun, dipakai untuk login dan lupa password (rancangan)"
+  }
+  TIKET_CS {
+    varchar id PK "ringkas, lengkap di Diagram 3"
+    varchar customerId FK "pelapor"
+    varchar bookingId FK "wajib untuk payment, noshow, reschedule, dan quality"
+    varchar staff_id FK "petugas penangan; prototipe hanya punya satu CS (rancangan)"
+  }
+  BOOKING ||--o{ PEMBAYARAN : "dibayar lewat"
+  BOOKING ||--o| PENCAIRAN : "dicairkan"
+  VOUCHER |o--o| PEMBAYARAN : "dipakai pada"
+  CUSTOMER |o--o{ VOUCHER : "dimiliki"
+  TIKET_CS |o--o{ VOUCHER : "memberikan"
+</pre></div><div class="erdview"><h4><span class="num">1.1.c</span>Diagram 3 &middot; Chat dan tiket bantuan</h4><p>Percakapan customer dengan MUA serta penanganan laporan kendala oleh CS.</p><div class="toolbar"><button class="btn" type="button" data-zoom="out" aria-label="Perkecil">&#8722;</button><span class="zoomval" aria-live="polite">100%</span><button class="btn" type="button" data-zoom="in" aria-label="Perbesar">+</button><button class="btn" type="button" data-zoom="fit">Pas lebar</button><p>Ukuran asli. Gulir di dalam kotak, atau perbesar dan perkecil.</p></div><pre class="mermaid erd" id="erd-bantuan">
+erDiagram
+  KONVERSASI {
+    varchar id PK "chat-idMUA, satu percakapan per customer dan MUA"
+    varchar customer_id FK "di prototipe diambil dari sesi login (rancangan)"
+    varchar muaId FK "lawan bicara"
+    varchar bookingId FK "kosong bila chat dimulai dari profil MUA"
+    varchar customerName "snapshot nama customer"
+    varchar muaName "snapshot nama MUA"
+    varchar muaPhoto "snapshot foto MUA"
+    int unreadCustomer "jumlah pesan belum dibaca customer"
+    int unreadMUA "jumlah pesan belum dibaca MUA"
+  }
+  PESAN {
+    varchar id PK ""
+    varchar konversasi_id FK "percakapan pemilik pesan"
+    varchar sender "customer / mua"
+    text text "sudah disensor bila memuat kontak"
+    varchar image "opsional, foto referensi"
+    varchar time "label waktu"
+    boolean read "status baca"
+    boolean censored "benar bila kontak disamarkan"
+  }
+  TIKET_CS {
+    varchar id PK "kode tiket, mis. CS-2408"
+    datetime createdAt "waktu dibuat"
+    varchar customerId FK "pelapor"
+    varchar customerName "snapshot nama pelapor"
+    varchar category "payment / account / guide / noshow / reschedule / quality / consult / offapp / compensation"
+    varchar sub "opsional, sub-kategori"
+    varchar ranah "direct / mediation / outscope"
+    varchar bookingId FK "wajib untuk payment, noshow, reschedule, dan quality"
+    text bookingSnapshot "salinan booking terkait"
+    text detail "uraian keluhan, minimal 10 karakter"
+    varchar newPhone "nomor HP baru, khusus sub Ganti nomor HP"
+    varchar staff_id FK "petugas penangan; prototipe hanya punya satu CS (rancangan)"
+    varchar status "baru / diproses / mediasi / dieskalasi / selesai"
+    varchar resolution "ringkasan penyelesaian tiket"
+    varchar voucherCode "kode voucher kompensasi yang diberikan"
+    json state "progres SOP, mis. hasil cek gateway, kontak MUA, bukti keluhan"
+  }
+  LAMPIRAN_TIKET {
+    varchar id PK "kunci buatan"
+    varchar tiket_id FK "tiket pemilik lampiran"
+    varchar url "URL gambar bukti, maksimal 4 per tiket"
+  }
+  TIMELINE_TIKET {
+    varchar id PK "kunci buatan"
+    varchar tiket_id FK "tiket pemilik entri"
+    datetime at "waktu entri"
+    varchar by "customer / system / cs / internal"
+    text text "isi entri"
+  }
+  CS_STAFF {
+    varchar id PK ""
+    varchar name "mis. Rani Pratiwi"
+    varchar email UK "unik, dipakai login CS (rancangan)"
+    varchar password "isian login (rancangan)"
+  }
+  CUSTOMER {
+    varchar id PK "ringkas, lengkap di Diagram 1"
+    varchar email UK "email akun, dipakai untuk login dan lupa password (rancangan)"
+  }
+  MUA {
+    varchar id PK "ringkas, lengkap di Diagram 1"
+    varchar email UK "wajib unik, dipakai login MUA (rancangan)"
+  }
+  BOOKING {
+    varchar id PK "ringkas, lengkap di Diagram 1"
+    varchar customerId FK "pemesan"
+    varchar muaId FK "MUA penerima"
+  }
+  CUSTOMER ||--o{ KONVERSASI : "memulai"
+  MUA ||--o{ KONVERSASI : "berpartisipasi"
+  BOOKING |o--o| KONVERSASI : "konteks chat"
+  KONVERSASI ||--o{ PESAN : "berisi"
+  CUSTOMER ||--o{ TIKET_CS : "melaporkan"
+  BOOKING |o--o{ TIKET_CS : "terkait"
+  CS_STAFF |o--o{ TIKET_CS : "menangani"
+  TIKET_CS ||--o{ LAMPIRAN_TIKET : "melampirkan"
+  TIKET_CS ||--o{ TIMELINE_TIKET : "mencatat"
+</pre></div><h3 id="erd-ent"><span class="num">1.2</span>Daftar Entitas dan Atribut</h3><div class="entities"><div class="entity"><h4>CUSTOMER <span class="desc">— Pelanggan yang memesan jasa MUA</span> <span class="desc">(5 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>mis. c1..c15</td></tr><tr><td><code>varchar</code></td><td><b>name</b></td><td>nama lengkap</td></tr><tr><td><code>varchar</code></td><td><b>email</b> <span class="key">UK</span> <span class="tag info small">rancangan</span></td><td>email akun, dipakai untuk login dan lupa password</td></tr><tr><td><code>varchar</code></td><td><b>phone</b></td><td>nomor HP atau WA</td></tr><tr><td><code>varchar</code></td><td><b>password</b> <span class="tag info small">rancangan</span></td><td>isian registrasi dan login</td></tr></tbody></table></div><div class="entity wide"><h4>MUA <span class="desc">— Makeup artist mitra platform</span> <span class="desc">(23 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>mis. m1..m8</td></tr><tr><td><code>varchar</code></td><td><b>name</b></td><td>nama profesional</td></tr><tr><td><code>varchar</code></td><td><b>email</b> <span class="key">UK</span> <span class="tag info small">rancangan</span></td><td>wajib unik, dipakai login MUA</td></tr><tr><td><code>varchar</code></td><td><b>phone</b></td><td>nomor HP atau WA</td></tr><tr><td><code>varchar</code></td><td><b>city</b></td><td>domisili</td></tr><tr><td><code>varchar</code></td><td><b>photo</b></td><td>URL foto profil</td></tr><tr><td><code>varchar</code></td><td><b>password</b> <span class="tag info small">rancangan</span></td><td>isian registrasi dan login</td></tr><tr><td><code>varchar</code></td><td><b>ktpPhoto</b> <span class="tag info small">rancangan</span></td><td>URL foto KTP, wajib saat mendaftar</td></tr><tr><td><code>varchar</code></td><td><b>specializations</b></td><td>multivalue, mis. Bridal, Natural, Editorial, Party, Photoshoot</td></tr><tr><td><code>text</code></td><td><b>bio</b></td><td>deskripsi profil</td></tr><tr><td><code>decimal</code></td><td><b>rating</b></td><td>statis di prototipe, tanpa data ulasan</td></tr><tr><td><code>int</code></td><td><b>reviewCount</b></td><td>statis di prototipe</td></tr><tr><td><code>decimal</code></td><td><b>priceMin</b></td><td>harga awal di katalog</td></tr><tr><td><code>decimal</code></td><td><b>priceMax</b></td><td>batas atas harga layanan</td></tr><tr><td><code>boolean</code></td><td><b>studioService</b></td><td><code>workLocation.modes</code>: melayani di studio</td></tr><tr><td><code>boolean</code></td><td><b>homeService</b></td><td><code>workLocation.modes</code>: home service</td></tr><tr><td><code>varchar</code></td><td><b>studioAddress</b></td><td>wajib bila <code>studioService</code> benar</td></tr><tr><td><code>varchar</code></td><td><b>serviceAreas</b></td><td>multivalue kota, wajib bila <code>homeService</code> benar</td></tr><tr><td><code>date</code></td><td><b>availableDates</b></td><td>multivalue, tanggal yang dilayani</td></tr><tr><td><code>boolean</code></td><td><b>termsAgreed</b> <span class="tag info small">rancangan</span></td><td>centang syarat dan ketentuan saat mendaftar</td></tr><tr><td><code>boolean</code></td><td><b>offAppDisclaimerAgreed</b> <span class="tag info small">rancangan</span></td><td>centang peringatan transaksi luar aplikasi</td></tr><tr><td><code>boolean</code></td><td><b>verified</b></td><td>badge Verified pada profil</td></tr><tr><td><code>varchar</code></td><td><b>verificationStatus</b></td><td>pending / approved / rejected</td></tr></tbody></table></div><div class="entity"><h4>SERTIFIKAT <span class="desc">— Sertifikasi yang ditampilkan di profil MUA — satu per MUA</span> <span class="desc">(6 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>kunci buatan</td></tr><tr><td><code>varchar</code></td><td><b>mua_id</b> <span class="key">FK</span></td><td>unik, satu MUA satu sertifikat</td></tr><tr><td><code>varchar</code></td><td><b>name</b></td><td>nama sertifikat atau kursus</td></tr><tr><td><code>varchar</code></td><td><b>issuer</b></td><td>lembaga penerbit</td></tr><tr><td><code>int</code></td><td><b>year</b></td><td>tahun sertifikat</td></tr><tr><td><code>varchar</code></td><td><b>file</b> <span class="tag info small">rancangan</span></td><td>unggahan JPG, PNG, atau PDF saat mendaftar</td></tr></tbody></table></div><div class="entity"><h4>PORTFOLIO <span class="desc">— Galeri hasil riasan — di prototipe tertanam sebagai <code>portfolio[]</code></span> <span class="desc">(3 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>kunci buatan</td></tr><tr><td><code>varchar</code></td><td><b>mua_id</b> <span class="key">FK</span></td><td>pemilik portofolio</td></tr><tr><td><code>varchar</code></td><td><b>url</b></td><td>URL foto, maksimal 9 saat mendaftar</td></tr></tbody></table></div><div class="entity"><h4>LAYANAN <span class="desc">— Jasa makeup MUA — di prototipe tertanam sebagai <code>services[]</code></span> <span class="desc">(6 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>mis. s1..s4 per MUA</td></tr><tr><td><code>varchar</code></td><td><b>mua_id</b> <span class="key">FK</span></td><td>pemilik layanan</td></tr><tr><td><code>varchar</code></td><td><b>name</b></td><td>mis. Bridal Makeup</td></tr><tr><td><code>varchar</code></td><td><b>duration</b></td><td>label durasi, mis. 2.5 jam</td></tr><tr><td><code>decimal</code></td><td><b>durationH</b></td><td>durasi dalam jam, dibaca dari label <code>duration</code> <span class="tag mute small">turunan</span></td></tr><tr><td><code>decimal</code></td><td><b>price</b></td><td>harga layanan</td></tr></tbody></table></div><div class="entity wide"><h4>BOOKING <span class="desc">— Transaksi booking — field persis prototipe final, termasuk snapshot</span> <span class="desc">(24 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>b-timestamp untuk booking baru</td></tr><tr><td><code>varchar</code></td><td><b>customerId</b> <span class="key">FK</span></td><td>pemesan</td></tr><tr><td><code>varchar</code></td><td><b>muaId</b> <span class="key">FK</span></td><td>MUA penerima</td></tr><tr><td><code>varchar</code></td><td><b>customerName</b></td><td>snapshot nama customer</td></tr><tr><td><code>varchar</code></td><td><b>muaName</b></td><td>snapshot nama MUA</td></tr><tr><td><code>varchar</code></td><td><b>muaPhoto</b></td><td>snapshot foto MUA</td></tr><tr><td><code>date</code></td><td><b>date</b></td><td>tanggal layanan</td></tr><tr><td><code>varchar</code></td><td><b>time</b></td><td>jam mulai sesi: 07:00, 10:00, atau 13:00</td></tr><tr><td><code>varchar</code></td><td><b>serviceName</b></td><td>snapshot nama layanan</td></tr><tr><td><code>decimal</code></td><td><b>durationH</b></td><td>jumlah jam layanan</td></tr><tr><td><code>decimal</code></td><td><b>price</b></td><td>snapshot harga layanan</td></tr><tr><td><code>varchar</code></td><td><b>status</b></td><td>pending-mua / accepted / upcoming / completed / cancelled</td></tr><tr><td><code>varchar</code></td><td><b>paymentStatus</b></td><td>not-required / pending / dp-paid / paid / expired / failed / refund / forfeited / none</td></tr><tr><td><code>varchar</code></td><td><b>location</b></td><td>teks lokasi gabungan</td></tr><tr><td><code>varchar</code></td><td><b>locationType</b></td><td>home / studio</td></tr><tr><td><code>varchar</code></td><td><b>locationCity</b></td><td>kota layanan</td></tr><tr><td><code>datetime</code></td><td><b>requestDeadline</b></td><td>tenggat respons MUA, 6 jam sejak permintaan dibuat</td></tr><tr><td><code>datetime</code></td><td><b>paymentDeadline</b></td><td>tenggat bayar DP, 6 jam sejak MUA menerima</td></tr><tr><td><code>decimal</code></td><td><b>rescheduleFee</b></td><td>akumulasi biaya reschedule, dimulai dari 0</td></tr><tr><td><code>varchar</code></td><td><b>cancelReason</b></td><td>customer / mua / mua-timeout / auto-expired / cs-noshow</td></tr><tr><td><code>datetime</code></td><td><b>cancelledAt</b></td><td>waktu pembatalan</td></tr><tr><td><code>decimal</code></td><td><b>refundAmount</b></td><td>nominal DP yang dikembalikan</td></tr><tr><td><code>decimal</code></td><td><b>forfeitAmount</b></td><td>nominal DP yang hangus</td></tr><tr><td><code>varchar</code></td><td><b>replacedFrom</b></td><td>nama MUA asli bila diganti oleh CS</td></tr></tbody></table></div><div class="entity"><h4>RESCHEDULE <span class="desc">— Riwayat perubahan jadwal — di prototipe tertanam sebagai <code>rescheduleHistory[]</code></span> <span class="desc">(10 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>kunci buatan</td></tr><tr><td><code>varchar</code></td><td><b>booking_id</b> <span class="key">FK</span></td><td>booking yang jadwalnya diubah</td></tr><tr><td><code>date</code></td><td><b>fromDate</b></td><td>jadwal lama</td></tr><tr><td><code>varchar</code></td><td><b>fromTime</b></td><td>sesi lama</td></tr><tr><td><code>date</code></td><td><b>toDate</b></td><td>jadwal baru</td></tr><tr><td><code>varchar</code></td><td><b>toTime</b></td><td>sesi baru</td></tr><tr><td><code>decimal</code></td><td><b>fee</b></td><td>biaya reschedule, 0 bila gratis</td></tr><tr><td><code>varchar</code></td><td><b>tier</b></td><td>free / fee</td></tr><tr><td><code>varchar</code></td><td><b>by</b></td><td>customer / cs</td></tr><tr><td><code>datetime</code></td><td><b>at</b></td><td>waktu perubahan</td></tr></tbody></table></div><div class="entity"><h4>KONVERSASI <span class="desc">— Ruang chat customer–MUA, dibuat dari booking atau dari profil MUA</span> <span class="desc">(9 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>chat-idMUA, satu percakapan per customer dan MUA</td></tr><tr><td><code>varchar</code></td><td><b>customer_id</b> <span class="key">FK</span> <span class="tag info small">rancangan</span></td><td>di prototipe diambil dari sesi login</td></tr><tr><td><code>varchar</code></td><td><b>muaId</b> <span class="key">FK</span></td><td>lawan bicara</td></tr><tr><td><code>varchar</code></td><td><b>bookingId</b> <span class="key">FK</span></td><td>kosong bila chat dimulai dari profil MUA</td></tr><tr><td><code>varchar</code></td><td><b>customerName</b></td><td>snapshot nama customer</td></tr><tr><td><code>varchar</code></td><td><b>muaName</b></td><td>snapshot nama MUA</td></tr><tr><td><code>varchar</code></td><td><b>muaPhoto</b></td><td>snapshot foto MUA</td></tr><tr><td><code>int</code></td><td><b>unreadCustomer</b></td><td>jumlah pesan belum dibaca customer</td></tr><tr><td><code>int</code></td><td><b>unreadMUA</b></td><td>jumlah pesan belum dibaca MUA</td></tr></tbody></table></div><div class="entity"><h4>PESAN <span class="desc">— Isi percakapan — di prototipe tertanam sebagai <code>messages[]</code></span> <span class="desc">(8 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td></td></tr><tr><td><code>varchar</code></td><td><b>konversasi_id</b> <span class="key">FK</span></td><td>percakapan pemilik pesan</td></tr><tr><td><code>varchar</code></td><td><b>sender</b></td><td>customer / mua</td></tr><tr><td><code>text</code></td><td><b>text</b></td><td>sudah disensor bila memuat kontak</td></tr><tr><td><code>varchar</code></td><td><b>image</b></td><td>opsional, foto referensi</td></tr><tr><td><code>varchar</code></td><td><b>time</b></td><td>label waktu</td></tr><tr><td><code>boolean</code></td><td><b>read</b></td><td>status baca</td></tr><tr><td><code>boolean</code></td><td><b>censored</b></td><td>benar bila kontak disamarkan</td></tr></tbody></table></div><div class="entity wide"><h4>TIKET_CS <span class="desc">— Laporan kendala pada CS Portal</span> <span class="desc">(16 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>kode tiket, mis. CS-2408</td></tr><tr><td><code>datetime</code></td><td><b>createdAt</b></td><td>waktu dibuat</td></tr><tr><td><code>varchar</code></td><td><b>customerId</b> <span class="key">FK</span></td><td>pelapor</td></tr><tr><td><code>varchar</code></td><td><b>customerName</b></td><td>snapshot nama pelapor</td></tr><tr><td><code>varchar</code></td><td><b>category</b></td><td>payment / account / guide / noshow / reschedule / quality / consult / offapp / compensation</td></tr><tr><td><code>varchar</code></td><td><b>sub</b></td><td>opsional, sub-kategori</td></tr><tr><td><code>varchar</code></td><td><b>ranah</b></td><td>direct / mediation / outscope</td></tr><tr><td><code>varchar</code></td><td><b>bookingId</b> <span class="key">FK</span></td><td>wajib untuk payment, noshow, reschedule, dan quality</td></tr><tr><td><code>text</code></td><td><b>bookingSnapshot</b></td><td>salinan booking terkait</td></tr><tr><td><code>text</code></td><td><b>detail</b></td><td>uraian keluhan, minimal 10 karakter</td></tr><tr><td><code>varchar</code></td><td><b>newPhone</b></td><td>nomor HP baru, khusus sub Ganti nomor HP</td></tr><tr><td><code>varchar</code></td><td><b>staff_id</b> <span class="key">FK</span> <span class="tag info small">rancangan</span></td><td>petugas penangan; prototipe hanya punya satu CS</td></tr><tr><td><code>varchar</code></td><td><b>status</b></td><td>baru / diproses / mediasi / dieskalasi / selesai</td></tr><tr><td><code>varchar</code></td><td><b>resolution</b></td><td>ringkasan penyelesaian tiket</td></tr><tr><td><code>varchar</code></td><td><b>voucherCode</b></td><td>kode voucher kompensasi yang diberikan</td></tr><tr><td><code>json</code></td><td><b>state</b></td><td>progres SOP, mis. hasil cek gateway, kontak MUA, bukti keluhan</td></tr></tbody></table></div><div class="entity"><h4>LAMPIRAN_TIKET <span class="desc">— Bukti lampiran tiket — di prototipe tertanam sebagai <code>attachments[]</code></span> <span class="desc">(3 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>kunci buatan</td></tr><tr><td><code>varchar</code></td><td><b>tiket_id</b> <span class="key">FK</span></td><td>tiket pemilik lampiran</td></tr><tr><td><code>varchar</code></td><td><b>url</b></td><td>URL gambar bukti, maksimal 4 per tiket</td></tr></tbody></table></div><div class="entity"><h4>TIMELINE_TIKET <span class="desc">— Riwayat penanganan tiket — di prototipe tertanam sebagai <code>timeline[]</code></span> <span class="desc">(5 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td>kunci buatan</td></tr><tr><td><code>varchar</code></td><td><b>tiket_id</b> <span class="key">FK</span></td><td>tiket pemilik entri</td></tr><tr><td><code>datetime</code></td><td><b>at</b></td><td>waktu entri</td></tr><tr><td><code>varchar</code></td><td><b>by</b></td><td>customer / system / cs / internal</td></tr><tr><td><code>text</code></td><td><b>text</b></td><td>isi entri</td></tr></tbody></table></div><div class="entity"><h4>CS_STAFF <span class="desc">— Akun petugas Customer Service (login CS Portal)</span> <span class="desc">(4 atribut)</span> </h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td></td></tr><tr><td><code>varchar</code></td><td><b>name</b></td><td>mis. Rani Pratiwi</td></tr><tr><td><code>varchar</code></td><td><b>email</b> <span class="key">UK</span> <span class="tag info small">rancangan</span></td><td>unik, dipakai login CS</td></tr><tr><td><code>varchar</code></td><td><b>password</b> <span class="tag info small">rancangan</span></td><td>isian login</td></tr></tbody></table></div><div class="entity"><h4>PEMBAYARAN <span class="desc">— Setiap transaksi pembayaran — di prototipe hanya <code>paymentStatus</code> pada booking yang berubah</span> <span class="desc">(11 atribut)</span> <span class="tag info">entitas rancangan</span></h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td></td></tr><tr><td><code>varchar</code></td><td><b>booking_id</b> <span class="key">FK</span></td><td>booking yang dibayar</td></tr><tr><td><code>varchar</code></td><td><b>voucher_kode</b> <span class="key">FK</span></td><td>opsional</td></tr><tr><td><code>varchar</code></td><td><b>jenis</b></td><td>dp / pelunasan / refund</td></tr><tr><td><code>varchar</code></td><td><b>metode</b></td><td>Virtual Account, QRIS, atau e-wallet</td></tr><tr><td><code>decimal</code></td><td><b>jumlah</b></td><td>nominal dibayar setelah potongan voucher</td></tr><tr><td><code>decimal</code></td><td><b>potonganVoucher</b></td><td>ditanggung platform</td></tr><tr><td><code>varchar</code></td><td><b>status</b></td><td>berhasil / gagal</td></tr><tr><td><code>varchar</code></td><td><b>invoiceNumber</b></td><td>MM-kodebooking-DP atau MM-kodebooking-FULL</td></tr><tr><td><code>varchar</code></td><td><b>gatewayRef</b></td><td>referensi transaksi, mis. PG-240188</td></tr><tr><td><code>datetime</code></td><td><b>dibayarPada</b></td><td></td></tr></tbody></table></div><div class="entity"><h4>VOUCHER <span class="desc">— Kode promo dan voucher kompensasi dari CS</span> <span class="desc">(6 atribut)</span> <span class="tag info">entitas rancangan</span></h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>kode</b> <span class="key">PK</span></td><td>MAISONBARU atau KOMPEN-1234</td></tr><tr><td><code>varchar</code></td><td><b>jenis</b></td><td>promo / kompensasi</td></tr><tr><td><code>decimal</code></td><td><b>nominal</b></td><td>25000 untuk promo, 50000 atau 100000 untuk kompensasi</td></tr><tr><td><code>varchar</code></td><td><b>deskripsi</b></td><td>keterangan voucher</td></tr><tr><td><code>varchar</code></td><td><b>customer_id</b> <span class="key">FK</span></td><td>pemilik voucher kompensasi, kosong untuk promo umum</td></tr><tr><td><code>varchar</code></td><td><b>tiket_id</b> <span class="key">FK</span></td><td>tiket sumber kompensasi, opsional</td></tr></tbody></table></div><div class="entity"><h4>PENCAIRAN <span class="desc">— Pencairan dana ke MUA setelah pelunasan</span> <span class="desc">(6 atribut)</span> <span class="tag info">entitas rancangan</span></h4><table><thead><tr><th>Tipe</th><th>Atribut</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>varchar</code></td><td><b>id</b> <span class="key">PK</span></td><td></td></tr><tr><td><code>varchar</code></td><td><b>booking_id</b> <span class="key">FK</span></td><td>unik, satu pencairan per booking</td></tr><tr><td><code>decimal</code></td><td><b>komisi</b></td><td>10 persen dari harga layanan</td></tr><tr><td><code>decimal</code></td><td><b>jumlahBersih</b></td><td>harga layanan dikurangi komisi</td></tr><tr><td><code>varchar</code></td><td><b>status</b></td><td>ditahan / dicairkan</td></tr><tr><td><code>datetime</code></td><td><b>dicairPada</b></td><td>kosong selama dana masih ditahan</td></tr></tbody></table></div></div><h3 id="erd-rel"><span class="num">1.3</span>Relasi dan Kardinalitas</h3><div class="tw"><table><thead><tr><th>Entitas A</th><th>Kard.</th><th>Relasi</th><th>Kard.</th><th>Entitas B</th><th>Diagram</th><th>Keterangan</th></tr></thead><tbody><tr><td class="nowrap"><b>CUSTOMER</b></td><td class="c">1</td><td class="c">membuat</td><td class="c">0..N</td><td class="nowrap"><b>BOOKING</b></td><td class="c">1</td><td>Satu customer dapat memiliki banyak booking.</td></tr><tr><td class="nowrap"><b>MUA</b></td><td class="c">1</td><td class="c">menerima</td><td class="c">0..N</td><td class="nowrap"><b>BOOKING</b></td><td class="c">1</td><td>MUA dapat diganti oleh CS; nama MUA asli tersimpan di <code>replacedFrom</code>.</td></tr><tr><td class="nowrap"><b>MUA</b></td><td class="c">1</td><td class="c">menawarkan</td><td class="c">0..N</td><td class="nowrap"><b>LAYANAN</b></td><td class="c">1</td><td>Di prototipe tertanam sebagai <code>services[]</code>.</td></tr><tr><td class="nowrap"><b>MUA</b></td><td class="c">1</td><td class="c">melampirkan</td><td class="c">1</td><td class="nowrap"><b>SERTIFIKAT</b></td><td class="c">1</td><td>Satu MUA tepat satu sertifikat, wajib saat mendaftar (versi awal: 1 ke banyak).</td></tr><tr><td class="nowrap"><b>MUA</b></td><td class="c">1</td><td class="c">menampilkan</td><td class="c">0..N</td><td class="nowrap"><b>PORTFOLIO</b></td><td class="c">1</td><td>Di prototipe tertanam sebagai <code>portfolio[]</code>, maksimal 9 foto.</td></tr><tr><td class="nowrap"><b>BOOKING</b></td><td class="c">1</td><td class="c">mencatat</td><td class="c">0..N</td><td class="nowrap"><b>RESCHEDULE</b></td><td class="c">1</td><td>Di prototipe tertanam sebagai <code>rescheduleHistory[]</code>.</td></tr><tr><td class="nowrap"><b>BOOKING</b></td><td class="c">1</td><td class="c">dibayar lewat</td><td class="c">0..N</td><td class="nowrap"><b>PEMBAYARAN</b></td><td class="c">2</td><td>DP, pelunasan, dan refund menjadi transaksi terpisah (rancangan).</td></tr><tr><td class="nowrap"><b>BOOKING</b></td><td class="c">1</td><td class="c">dicairkan</td><td class="c">0..1</td><td class="nowrap"><b>PENCAIRAN</b></td><td class="c">2</td><td>Pencairan baru terbentuk setelah pelunasan (rancangan).</td></tr><tr><td class="nowrap"><b>VOUCHER</b></td><td class="c">0..1</td><td class="c">dipakai pada</td><td class="c">0..1</td><td class="nowrap"><b>PEMBAYARAN</b></td><td class="c">2</td><td>Satu kode hanya dipakai sekali.</td></tr><tr><td class="nowrap"><b>CUSTOMER</b></td><td class="c">0..1</td><td class="c">dimiliki</td><td class="c">0..N</td><td class="nowrap"><b>VOUCHER</b></td><td class="c">2</td><td>Hanya voucher kompensasi yang memiliki pemilik.</td></tr><tr><td class="nowrap"><b>TIKET_CS</b></td><td class="c">0..1</td><td class="c">memberikan</td><td class="c">0..N</td><td class="nowrap"><b>VOUCHER</b></td><td class="c">2</td><td>Hanya kategori kompensasi yang menerbitkan voucher.</td></tr><tr><td class="nowrap"><b>CUSTOMER</b></td><td class="c">1</td><td class="c">memulai</td><td class="c">0..N</td><td class="nowrap"><b>KONVERSASI</b></td><td class="c">3</td><td>Satu percakapan per customer dan MUA.</td></tr><tr><td class="nowrap"><b>MUA</b></td><td class="c">1</td><td class="c">berpartisipasi</td><td class="c">0..N</td><td class="nowrap"><b>KONVERSASI</b></td><td class="c">3</td><td></td></tr><tr><td class="nowrap"><b>BOOKING</b></td><td class="c">0..1</td><td class="c">konteks chat</td><td class="c">0..1</td><td class="nowrap"><b>KONVERSASI</b></td><td class="c">3</td><td>Chat dari profil MUA tidak memiliki booking (versi awal: wajib).</td></tr><tr><td class="nowrap"><b>KONVERSASI</b></td><td class="c">1</td><td class="c">berisi</td><td class="c">0..N</td><td class="nowrap"><b>PESAN</b></td><td class="c">3</td><td>Di prototipe tertanam sebagai <code>messages[]</code>.</td></tr><tr><td class="nowrap"><b>CUSTOMER</b></td><td class="c">1</td><td class="c">melaporkan</td><td class="c">0..N</td><td class="nowrap"><b>TIKET_CS</b></td><td class="c">3</td><td></td></tr><tr><td class="nowrap"><b>BOOKING</b></td><td class="c">0..1</td><td class="c">terkait</td><td class="c">0..N</td><td class="nowrap"><b>TIKET_CS</b></td><td class="c">3</td><td>Booking wajib hanya untuk 4 kategori; kategori lain boleh kosong.</td></tr><tr><td class="nowrap"><b>CS_STAFF</b></td><td class="c">0..1</td><td class="c">menangani</td><td class="c">0..N</td><td class="nowrap"><b>TIKET_CS</b></td><td class="c">3</td><td>Rancangan: di prototipe hanya ada satu akun CS.</td></tr><tr><td class="nowrap"><b>TIKET_CS</b></td><td class="c">1</td><td class="c">melampirkan</td><td class="c">0..N</td><td class="nowrap"><b>LAMPIRAN_TIKET</b></td><td class="c">3</td><td>Di prototipe tertanam sebagai <code>attachments[]</code>, maksimal 4.</td></tr><tr><td class="nowrap"><b>TIKET_CS</b></td><td class="c">1</td><td class="c">mencatat</td><td class="c">0..N</td><td class="nowrap"><b>TIMELINE_TIKET</b></td><td class="c">3</td><td>Di prototipe tertanam sebagai <code>timeline[]</code>.</td></tr></tbody></table></div><h3 id="erd-rules"><span class="num">1.4</span>Aturan Bisnis yang Terikat pada Model Data</h3><ul class="rules"><li>DP <b>30%</b> dibayar setelah MUA menerima permintaan; pelunasan dibayar setelah MUA menandai layanan selesai.</li><li>Dana ditahan <b>escrow</b> dan dicairkan setelah pelunasan, dipotong <b>komisi platform 10%</b> dari harga layanan (ditanggung MUA).</li><li>Hanya tersedia <b>3 sesi per hari (07:00, 10:00, 13:00)</b>; satu sesi = satu booking, layanan di atas 3 jam memakai <b>2 sesi berurutan</b> (hanya mulai 07:00 atau 10:00).</li><li>Sesi dianggap terisi hanya oleh booking <b>aktif</b>: berstatus <code>accepted</code>, <code>upcoming</code>, <code>completed</code>, atau yang DP-nya sudah dibayar. Booking <code>pending-mua</code> dan <code>cancelled</code> tidak mengunci sesi.</li><li>Booking <code>pending-mua</code> harus direspons MUA dalam <b>6 jam</b> sejak dibuat (<code>requestDeadline</code>); booking yang diterima harus dibayar DP-nya dalam <b>6 jam</b> sejak diterima (<code>paymentDeadline</code>). <b>Kedua tenggat tersimpan sebagai kolom booking</b> dan diperiksa sistem setiap detik.</li><li>Melewati tenggat: booking dibatalkan otomatis dengan <code>status</code> <code>cancelled</code>; <code>paymentStatus</code> menjadi <code>none</code> bila tidak direspons MUA, atau <code>expired</code> bila DP tidak dibayar.</li><li>Reschedule (oleh customer): <b>H-3 gratis</b>, <b>H-2 biaya 5% dari DP</b> (hanya bila DP sudah dibayar, dipotong dari DP, perlu persetujuan customer), <b>H-1 dan hari-H ditutup</b> — CS dapat memediasi.</li><li>Pembatalan oleh customer: belum bayar DP = <b>tanpa biaya</b>; sudah bayar <b>H-3 atau lebih DP dikembalikan</b> (maks. 5 hari kerja); kurang dari H-3 <b>DP hangus</b>. Nominalnya = DP − akumulasi biaya reschedule. Pembatalan oleh CS karena MUA tidak hadir: <b>full refund</b>.</li><li>Chat menyensor <b>nomor HP, email, dan akun Instagram</b> untuk mencegah transaksi di luar aplikasi.</li><li>Voucher dipakai <b>sekali</b>: promo <code>MAISONBARU</code> Rp 25.000 dan kompensasi CS <code>KOMPEN-xxxx</code> Rp 50.000 atau Rp 100.000 (milik customer penerima). <b>Potongan ditanggung platform</b>, tidak mengurangi pendapatan MUA.</li><li>Invoice <code>MM-kodebooking-DP</code> dan <code>-FULL</code> terbit setelah pembayaran berhasil. Prototipe hanya menampilkannya; pencatatan transaksi dimodelkan oleh entitas rancangan <b>PEMBAYARAN</b>.</li><li>Tiket CS memiliki <b>9 kategori</b> yang terbagi ke <b>3 ranah kewenangan</b> (direct / mediation / outscope) dengan <b>5 status</b>; ranah menentukan aksi penyelesaian yang tersedia.</li><li>MUA wajib melampirkan <b>satu sertifikat</b> saat mendaftar dan baru bisa membuka dashboard setelah <code>verificationStatus</code> bernilai <code>approved</code>.</li></ul></section>
+<section class="card" id="ssd-intro"><p class="eyebrow">02 &#10022; System Sequence Diagram</p><p class="statement">Interaksi aktor dengan sistem — kotak hitam, event per skenario.</p><p>SSD memodelkan interaksi <b>aktor</b> dengan <b>sistem secara keseluruhan</b> (black-box) untuk setiap skenario, tanpa menampilkan objek internal sistem. Setiap diagram mengikuti perilaku prototipe final; hal yang belum diimplementasi prototipe ditandai pada catatan di bawah diagram. Label pada judul menunjukkan statusnya terhadap dokumen versi awal.</p><div class="actors"><span><i>&#10022;</i>Customer</span><span><i>&#10022;</i>MUA</span><span><i>&#10022;</i>CS Staff</span><span><i>&#10022;</i>Tim Verifikasi</span><span><i>&#10022;</i>Payment Gateway</span><span><i>&#10022;</i>Timer (Waktu)</span></div></section>
+<section class="card" id="ssd-1"><h3 class="ssd"><span class="num">SSD-1</span>Login, Lupa Password, dan Keluar <span class="tag bad">Ditulis ulang</span></h3><div class="meta"><p><b>Aktor:</b> Pengguna (Customer / MUA / CS Staff)</p><p><b>Prasyarat:</b> Pengguna membuka salah satu portal login. Prototipe belum memeriksa kredensial.</p><p><b>Hasil:</b> Pengguna diarahkan ke halaman sesuai perannya; MUA yang belum disetujui diarahkan ke halaman status verifikasi.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor P as Pengguna (Customer / MUA / CS)
+  participant S as Sistem Maison Mone
+  P->>S: buka portal login (Customer / MUA / CS)
+  S-->>P: form login (email, password, tautan Lupa password?)
+  opt klik Lupa password? (portal Customer dan MUA)
+    P->>S: masukkan email lalu klik Kirim Link Reset
+    S-->>P: konfirmasi link reset terkirim, berlaku 30 menit
+  end
+  P->>S: klik login dengan email dan password
+  Note over S: prototipe belum memeriksa kredensial, isian apa pun diterima
+  alt portal Customer
+    S-->>P: katalog Temukan MUA (customer-dashboard)
+  else portal CS
+    S-->>P: CS Portal (cs-dashboard)
+  else portal MUA dengan status approved
+    S-->>P: dashboard MUA (mua-dashboard)
+  else portal MUA dengan status pending atau rejected
+    S-->>P: halaman status verifikasi (mua-verification)
+  end
+  opt pengguna klik Keluar
+    P->>S: klik Keluar
+    S-->>P: kembali ke halaman login (CS ke CS Portal, customer dan MUA ke login customer)
+  end</pre><ul class="notes"><li>Prototipe tidak memvalidasi email dan password serta tidak menyimpan sesi. Validasi kredensial merupakan rancangan sistem nyata; karena itu atribut <code>password</code> pada CUSTOMER, MUA, dan CS_STAFF ditandai <span class="tag info small">rancangan</span>.</li><li>Tautan reset password hanya ditampilkan sebagai konfirmasi (berlaku 30 menit); email tidak benar-benar dikirim, dan tidak ada langkah membuat password baru.</li><li>Pilihan <i>Continue with Google</i> dan <i>Facebook</i> ada di form, tetapi keduanya langsung memasukkan pengguna tanpa OAuth.</li></ul></section>
+<section class="card" id="ssd-2"><h3 class="ssd"><span class="num">SSD-2</span>Mencari dan Melihat Profil MUA <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> Customer</p><p><b>Prasyarat:</b> Customer berada pada katalog Temukan MUA.</p><p><b>Hasil:</b> Customer menemukan MUA yang sesuai dan melihat profil beserta status ketersediaan tiap tanggal.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant S as Sistem Maison Mone
+  C->>S: masukkan kata kunci (nama MUA atau kota)
+  C->>S: pilih style dan filter kota atau rentang harga
+  S-->>C: daftar MUA yang cocok (rating, jumlah ulasan, harga awal)
+  opt hasil kosong
+    S-->>C: pesan Tidak ada MUA ditemukan
+  end
+  C->>S: pilih kartu MUA
+  S-->>C: profil MUA (bio, layanan dan harga, lokasi kerja, sertifikat, portofolio)
+  C->>S: lihat kalender dan pilih tanggal
+  S->>S: hitung sesi terisi dari booking aktif pada tanggal itu
+  S-->>C: status tanggal (Tersedia, Sebagian terisi, atau Penuh)
+  opt tanggal dipilih
+    C->>S: klik Book Now
+    S-->>C: alur booking (SSD-3)
+  end
+  opt tanpa memilih tanggal
+    C->>S: klik Chat MUA
+    S-->>C: ruang chat dengan MUA tanpa konteks booking (SSD-9)
+  end</pre><ul class="notes"><li>Kalender memuat tanggal mulai besok sampai tanggal tersedia terakhir (sekitar 90 hari ke depan); tanggal yang tidak termasuk <code>availableDates</code> tidak bisa dipilih.</li><li>Filter kota mencocokkan kota domisili atau area layanan MUA. Harga “Mulai dari” memakai <code>priceMin</code> yang bersifat statis di prototipe.</li></ul></section>
+<section class="card" id="ssd-3"><h3 class="ssd"><span class="num">SSD-3</span>Membuat Permintaan Booking <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> Customer</p><p><b>Prasyarat:</b> Customer berada pada profil MUA dan tanggal yang dipilih masih memiliki sesi kosong.</p><p><b>Hasil:</b> Permintaan booking tersimpan dengan status pending-mua dan menunggu respons MUA maksimal 6 jam.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant S as Sistem Maison Mone
+  C->>S: pilih tanggal dan sesi (07:00, 10:00, atau 13:00)
+  S-->>C: sesi yang sudah dibooked tidak bisa dipilih
+  C->>S: pilih lokasi layanan (MUA datang ke lokasi atau datang ke studio MUA)
+  alt home service
+    C->>S: pilih kota area layanan dan isi alamat lengkap
+  else studio
+    S-->>C: alamat studio MUA dipakai sebagai lokasi
+  end
+  C->>S: pilih layanan
+  S->>S: layanan lebih dari 3 jam memakai 2 sesi berurutan, sesi berikutnya harus kosong
+  S-->>C: ringkasan (MUA, jadwal, layanan, lokasi, harga, DP 30%, sisa pelunasan)
+  C->>S: klik Kirim Permintaan Booking
+  S->>S: simpan booking status pending-mua, paymentStatus not-required, requestDeadline 6 jam
+  S-->>C: konfirmasi permintaan terkirim dan batas respons MUA 6 jam</pre><ul class="notes"><li>Wizard terdiri dari tiga langkah (Jadwal, Layanan, Ringkasan). Tombol lanjut tidak aktif selama tanggal, sesi, atau lokasi belum lengkap; alamat home service minimal 5 karakter.</li><li>Belum ada pembayaran pada tahap ini: <code>paymentStatus</code> bernilai <code>not-required</code> sampai MUA menerima.</li></ul></section>
+<section class="card" id="ssd-4"><h3 class="ssd"><span class="num">SSD-4</span>MUA Merespons Permintaan Booking <span class="tag warn">Diperbaiki</span></h3><div class="meta"><p><b>Aktor:</b> MUA</p><p><b>Prasyarat:</b> Terdapat booking berstatus pending-mua pada dashboard MUA.</p><p><b>Hasil:</b> Booking diterima (menunggu DP dengan tenggat 6 jam) atau ditolak (cancelled).</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor M as MUA
+  participant S as Sistem Maison Mone
+  S-->>M: daftar permintaan baru dengan hitung mundur 6 jam
+  M->>S: buka permintaan
+  S->>S: deteksi bentrok dengan booking aktif MUA pada tanggal itu
+  alt sesi bentrok dengan booking lain
+    S-->>M: keterangan bentrok, tombol Terima tidak aktif
+  else sesi tersedia
+    S-->>M: tombol Terima dan Tolak aktif
+  end
+  alt MUA klik Terima (hanya bila sesi tersedia)
+    S->>S: status accepted, paymentStatus pending, paymentDeadline 6 jam
+    S-->>M: permintaan diterima, sesi dikunci, menunggu DP customer
+  else MUA klik Tolak
+    S->>S: status cancelled, cancelReason mua, paymentStatus none
+    S-->>M: permintaan ditolak
+  end</pre><ul class="notes"><li>Prototipe tidak memiliki notifikasi. Customer melihat hasilnya pada Booking Saya, sehingga SSD tidak menggambar notifikasi ke customer.</li><li>Prototipe menyediakan tombol demo untuk mempercepat tenggat 6 jam.</li></ul></section>
+<section class="card" id="ssd-5"><h3 class="ssd"><span class="num">SSD-5</span>Membayar DP Booking <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> Customer, Payment Gateway</p><p><b>Prasyarat:</b> Booking berstatus accepted dan paymentDeadline 6 jam sedang berjalan.</p><p><b>Hasil:</b> DP terbayar (dp-paid, status upcoming) atau gagal (failed) dan dapat diulang sebelum tenggat.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  actor G as Payment Gateway
+  participant S as Sistem Maison Mone
+  C->>S: klik Bayar DP pada booking yang diterima
+  S-->>C: halaman pembayaran (ringkasan, nominal DP, tenggat 6 jam, metode, kolom voucher)
+  opt memakai voucher
+    C->>S: masukkan kode voucher lalu klik Pakai
+    alt kode ditemukan, dimiliki customer, dan belum dipakai
+      S-->>C: potongan diterapkan, ditanggung platform
+    else kode tidak ditemukan atau sudah dipakai
+      S-->>C: pesan penolakan voucher
+    end
+  end
+  C->>S: pilih metode pembayaran (Virtual Account, QRIS, atau e-wallet)
+  S-->>C: instruksi pembayaran dan nominal yang harus dibayar
+  C->>G: bayar sesuai nominal
+  G->>S: notifikasi hasil pembayaran
+  alt pembayaran berhasil
+    S->>S: paymentStatus dp-paid, status upcoming, voucher dicatat sebagai terpakai
+    S-->>C: pembayaran berhasil dan invoice MM-kode-booking-DP
+  else pembayaran gagal
+    S->>S: paymentStatus failed, jadwal dan tenggat tidak berubah
+    S-->>C: pesan gagal, tautan bayar ulang atau minta CS verifikasi
+  end</pre><ul class="notes"><li>Payment gateway disimulasikan dengan tombol demo (Simulasikan Pembayaran Berhasil dan Gagal).</li><li>Nominal DP = 30% harga layanan; potongan voucher dibatasi maksimal nominal tagihan dan ditanggung platform.</li><li>Invoice hanya ditampilkan di prototipe. Pencatatan transaksi (nominal, metode, referensi gateway) dimodelkan oleh entitas rancangan <b>PEMBAYARAN</b>.</li><li>Bila tenggat lewat, halaman pembayaran menampilkan “Waktu habis” beserta tautan minta CS memeriksa transaksi.</li></ul></section>
+<section class="card" id="ssd-6"><h3 class="ssd"><span class="num">SSD-6</span>Timeout Respons dan Pembayaran (Otomatis) <span class="tag bad">Ditulis ulang</span></h3><div class="meta"><p><b>Aktor:</b> Timer (Waktu), Customer, MUA</p><p><b>Prasyarat:</b> Ada booking yang melewati requestDeadline atau paymentDeadline-nya.</p><p><b>Hasil:</b> Booking dibatalkan otomatis dan sesinya tersedia kembali untuk customer lain.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor T as Timer (Waktu)
+  actor C as Customer
+  actor M as MUA
+  participant S as Sistem Maison Mone
+  loop setiap detik
+    T->>S: periksa tenggat semua booking
+    alt status pending-mua dan requestDeadline terlewati
+      S->>S: status cancelled, paymentStatus none, cancelReason mua-timeout, cancelledAt terisi
+    else DP belum dibayar dan paymentDeadline terlewati
+      S->>S: status cancelled, paymentStatus expired, cancelReason auto-expired, cancelledAt terisi
+    end
+    S->>S: sesi pada tanggal itu tersedia kembali untuk customer lain
+  end
+  C->>S: buka Booking Saya
+  S-->>C: keterangan dibatalkan otomatis (tidak direspons MUA atau DP tidak dibayar)
+  M->>S: buka dashboard MUA
+  S-->>M: keterangan dibatalkan otomatis dan jadwal tersedia kembali</pre><ul class="notes"><li>Pemeriksaan berjalan setiap detik di seluruh daftar booking. Versi awal dokumen memakai nama <code>acceptDeadline</code> dan status <code>expired</code>; di prototipe final kolomnya <code>requestDeadline</code> dan <code>paymentDeadline</code>, dengan hasil akhir <code>status</code> <code>cancelled</code>.</li><li>Cabang DP berlaku selama <code>paymentStatus</code> bernilai <code>pending</code> atau <code>failed</code>; pembayaran gagal tidak menghentikan hitung mundur.</li><li>Sesi langsung terbuka kembali karena sesi terisi dihitung dari booking aktif, bukan dari tabel slot tersendiri.</li></ul></section>
+<section class="card" id="ssd-7"><h3 class="ssd"><span class="num">SSD-7</span>Reschedule Booking <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> Customer</p><p><b>Prasyarat:</b> Booking berstatus upcoming atau pending-mua dan belum memasuki H-1.</p><p><b>Hasil:</b> Jadwal layanan berubah; biaya dan riwayat perubahan tercatat pada booking.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant S as Sistem Maison Mone
+  C->>S: klik Reschedule pada booking (status upcoming atau pending-mua)
+  S->>S: hitung jarak ke tanggal layanan (H-n)
+  alt H-3 atau lebih (gratis) atau H-2 (biaya 5% dari DP)
+    S-->>C: modal reschedule (kebijakan, rincian biaya, kalender jadwal baru)
+    C->>S: pilih tanggal dan sesi baru
+    S->>S: sesi yang bentrok dengan jadwal MUA tidak bisa dipilih
+    opt H-2 dan DP sudah dibayar
+      C->>S: centang persetujuan biaya dipotong dari DP
+    end
+    C->>S: klik Simpan Jadwal Baru
+    S->>S: simpan jadwal baru, rescheduleFee bertambah, catat riwayat reschedule oleh customer
+    S-->>C: jadwal diubah (dengan biaya atau tanpa biaya)
+  else H-1 atau hari H (ditutup)
+    S-->>C: reschedule ditutup dan tautan Hubungi CS
+  end</pre><ul class="notes"><li>Biaya hanya dihitung bila DP sudah dibayar. Biaya dipotong dari DP, sehingga sisa pelunasan bertambah sebesar biaya tersebut.</li><li>Jadwal baru langsung berlaku tanpa konfirmasi ulang MUA; memilih jadwal yang sama dengan jadwal sekarang ditolak.</li><li>Bila DP belum dibayar (booking masih pending-mua), jadwal baru dikirim ulang ke MUA tanpa biaya. Reschedule yang dimediasi CS dicatat dengan <code>by</code> bernilai <code>cs</code> (SSD-11).</li></ul></section>
+<section class="card" id="ssd-8"><h3 class="ssd"><span class="num">SSD-8</span>Membatalkan Booking <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> Customer</p><p><b>Prasyarat:</b> Booking berstatus upcoming, pending-mua, atau accepted.</p><p><b>Hasil:</b> Booking dibatalkan dengan konsekuensi dana sesuai kebijakan H-3.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant S as Sistem Maison Mone
+  C->>S: klik Batalkan pada booking (status upcoming, pending-mua, atau accepted)
+  S-->>C: dialog konfirmasi beserta konsekuensi dana
+  C->>S: klik Ya, Batalkan
+  S->>S: status cancelled, cancelReason customer, cancelledAt terisi
+  alt belum ada DP dibayar
+    S->>S: paymentStatus none
+    S-->>C: pembatalan tanpa biaya
+  else DP sudah dibayar dan H-3 atau lebih
+    S->>S: paymentStatus refund, refundAmount = DP dikurangi biaya reschedule
+    S-->>C: refund diproses maksimal 5 hari kerja
+  else DP sudah dibayar dan kurang dari H-3
+    S->>S: paymentStatus forfeited, forfeitAmount = DP dikurangi biaya reschedule
+    S-->>C: DP hangus
+  end</pre><ul class="notes"><li>Refund dan dana hangus dihitung dari DP (30% harga layanan) dikurangi akumulasi biaya reschedule.</li></ul></section>
+<section class="card" id="ssd-9"><h3 class="ssd"><span class="num">SSD-9</span>Berkirim Pesan pada MUA (Chat) <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> Customer, MUA</p><p><b>Prasyarat:</b> Customer sudah login; percakapan dapat dikaitkan dengan sebuah booking atau tidak.</p><p><b>Hasil:</b> Pesan terkirim dan tersimpan dengan penyamaran kontak di luar aplikasi.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  actor M as MUA
+  participant S as Sistem Maison Mone
+  C->>S: buka chat (dari booking atau dari profil MUA)
+  S->>S: ambil percakapan customer dengan MUA itu, buat baru bila belum ada
+  S-->>C: riwayat pesan dan kartu konteks booking (bila ada)
+  C->>S: kirim pesan teks atau foto
+  S->>S: sensor nomor HP, email, dan akun Instagram lalu simpan pesan
+  M->>S: buka chat dan baca pesan customer
+  alt MUA memakai balasan cepat
+    M->>S: pilih balasan cepat
+  else MUA mengetik balasan
+    M->>S: kirim balasan
+  end
+  S->>S: sensor balasan lalu simpan
+  S-->>C: balasan MUA</pre><ul class="notes"><li>Teks yang memuat kontak langsung disamarkan saat dikirim (tidak diblokir); field <code>censored</code> menandai pesan tersebut.</li><li>Di prototipe balasan MUA otomatis muncul setelah 1,8 detik, sedangkan status baca dan jumlah belum dibaca masih statis. SSD tetap menggambar MUA sebagai pengirim.</li></ul></section>
+<section class="card" id="ssd-10"><h3 class="ssd"><span class="num">SSD-10</span>Membuat Tiket Bantuan ke CS <span class="tag warn">Diperbaiki</span></h3><div class="meta"><p><b>Aktor:</b> Customer</p><p><b>Prasyarat:</b> Customer mengakses Pusat Bantuan.</p><p><b>Hasil:</b> Tiket terdaftar pada CS Portal dengan ranah yang ditentukan kategorinya.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor C as Customer
+  participant S as Sistem Maison Mone
+  C->>S: buka Pusat Bantuan
+  S-->>C: cakupan layanan CS, FAQ, dan formulir laporan
+  C->>S: pilih kategori kendala
+  S-->>C: ranah tiket (direct, mediation, atau outscope) dan petunjuk kategori
+  alt kategori konsultasi teknis makeup
+    S-->>C: pilihan Tanya MUA lewat Chat, tiket tidak dibuat
+  else kategori lain
+    C->>S: isi uraian, pilih sub-kategori dan booking terkait, unggah bukti
+    S->>S: periksa kelengkapan sebelum tombol kirim aktif
+    C->>S: klik Kirim Laporan
+    S->>S: simpan tiket berstatus baru dengan ranah dari kategori
+    S->>S: catat timeline (uraian customer, lalu tiket masuk antrian CS)
+    S-->>C: konfirmasi kode tiket CS-24xx
+  end</pre><ul class="notes"><li>Validasi formulir: uraian minimal 10 karakter; booking wajib untuk kategori payment, noshow, reschedule, dan quality; nomor HP baru minimal 9 karakter; lampiran maksimal 4 gambar. Prototipe hanya menonaktifkan tombol kirim tanpa pesan kesalahan.</li><li>Versi awal dokumen memuat 7 kategori dan satu entri timeline. Prototipe final memuat 9 kategori (bertambah <code>consult</code> dan <code>compensation</code>) dan dua entri timeline awal: uraian customer, lalu notifikasi sistem bahwa tiket masuk antrian CS.</li></ul></section>
+<section class="card" id="ssd-11"><h3 class="ssd"><span class="num">SSD-11</span>CS Menangani Tiket Sesuai SOP <span class="tag warn">Diperbaiki</span></h3><div class="meta"><p><b>Aktor:</b> CS Staff, Customer, Payment Gateway</p><p><b>Prasyarat:</b> Terdapat tiket pada CS Portal.</p><p><b>Hasil:</b> Tiket ditangani sesuai ranah kewenangan dengan jejak pada timeline.</p></div><pre class="mermaid scroll">sequenceDiagram
+  autonumber
+  actor K as CS Staff
+  actor C as Customer
+  actor G as Payment Gateway
+  participant S as Sistem Maison Mone
+  K->>S: buka CS Portal dan pilih tiket
+  S-->>K: antrean tiket, detail laporan, booking terkait, kewenangan ranah, dan riwayat
+  alt ranah direct
+    opt kategori pembayaran
+      K->>S: klik Cek payment gateway
+      S->>G: cek status transaksi DP
+      G-->>S: status transaksi
+      alt dana ditemukan
+        K->>S: klik Konfirmasi pembayaran valid
+        S->>S: booking paymentStatus dp-paid, tiket selesai
+      else dana belum masuk
+        K->>S: klik Dana belum masuk
+        S->>S: tiket diproses, batas bayar DP tetap berlaku
+      end
+    end
+    opt kategori akun
+      K->>S: centang verifikasi pemilik akun
+      K->>S: pilih tindakan (kirim link reset password, reset sesi login, atau perbarui nomor HP)
+      S->>S: tiket selesai beserta resolusi
+    end
+    opt kategori panduan
+      K->>S: kirim panduan (booking, voucher, atau navigasi)
+      S->>S: tiket selesai beserta resolusi
+    end
+  else ranah mediation
+    opt MUA tidak hadir
+      K->>S: catat hasil menghubungi MUA (tidak merespons, konfirmasi tidak hadir, atau terlambat)
+      S->>S: tiket mediasi
+      K->>S: pilih penyelesaian (full refund, MUA pengganti, atau MUA sudah tiba)
+      S->>S: proses refund atau ganti MUA pada booking, tiket selesai
+    end
+    opt pembatalan dan reschedule
+      K->>S: ajukan jadwal baru ke MUA
+      S->>S: tiket mediasi
+      alt MUA setuju
+        K->>S: klik MUA setuju, terapkan
+        S->>S: jadwal booking berubah, biaya sesuai SOP, tiket selesai
+      else MUA menolak
+        K->>S: klik MUA menolak
+        S->>S: catat penolakan, ajukan jadwal lain atau proses pembatalan sesuai SOP
+      end
+    end
+    opt komplain kualitas
+      K->>S: centang pemeriksaan awal (bukti, perbandingan portofolio, klarifikasi MUA)
+      S->>S: tiket diproses
+      K->>S: klik Eskalasi ke Tim Quality & Compliance
+      S->>S: tiket dieskalasi
+    end
+  else ranah outscope
+    K->>S: pilih tindakan (arahkan ke chat, kirim panduan pelaporan, beri voucher kompensasi, atau jelaskan batas kompensasi)
+    S->>S: terbitkan voucher KOMPEN bila dipilih, tiket selesai
+  end
+  opt balasan dan catatan internal
+    K->>S: kirim balasan ke customer
+    S-->>C: balasan CS tampil pada laporan milik customer
+    K->>S: tambah catatan internal
+    S->>S: catat timeline (balasan ke customer dan catatan internal)
+  end</pre><ul class="notes"><li>CS menghubungi MUA di luar sistem (telepon dan chat), lalu mencatat hasilnya lewat tombol. Karena itu MUA tidak digambar sebagai aktor pada ranah mediasi.</li><li>Status tiket berpindah sesuai aksi: <code>diproses</code> (pemeriksaan awal), <code>mediasi</code> (menghubungi MUA atau mengajukan jadwal), <code>dieskalasi</code> (eskalasi keluhan kualitas), dan <code>selesai</code> (penyelesaian).</li><li>Tab Verifikasi Pembayaran memungkinkan CS memeriksa transaksi DP yang menunggu atau gagal langsung dari daftar transaksi, dengan aksi yang sama seperti kategori pembayaran.</li><li>Tabel di bawah merinci aksi tiap kategori beserta efeknya pada data.</li></ul><h3><span class="num">11.1</span>Rincian aksi SOP per kategori</h3><div class="tw"><table><thead><tr><th>Kategori (ranah)</th><th>Aksi CS</th><th>Efek pada data</th></tr></thead><tbody><tr><td class="nowrap"><b>Pembayaran <span class="tag mute small">direct</span></b></td><td>Cek payment gateway</td><td>Tiket <code>diproses</code>; hasil cek dicatat pada <code>state</code> dan timeline internal.</td></tr><tr><td class="nowrap"><b></b></td><td>Konfirmasi pembayaran valid</td><td>Booking <code>paymentStatus</code> menjadi <code>dp-paid</code> (status <code>accepted</code> menjadi <code>upcoming</code>); tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b></b></td><td>Dana belum masuk</td><td>Tiket <code>diproses</code>; batas bayar DP tetap berlaku.</td></tr><tr><td class="nowrap"><b></b></td><td>Proses refund penuh (booking sudah batal tetapi dana masuk)</td><td>Booking <code>paymentStatus</code> menjadi <code>refund</code>, <code>refundAmount</code> terisi; tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b>Akun &amp; login <span class="tag mute small">direct</span></b></td><td>Centang verifikasi pemilik akun, lalu pilih tindakan</td><td>Kirim link reset password, reset sesi login, atau perbarui nomor HP; tiket <code>selesai</code> dengan resolusi.</td></tr><tr><td class="nowrap"><b>Panduan <span class="tag mute small">direct</span></b></td><td>Kirim panduan booking, voucher, atau navigasi</td><td>Balasan terkirim ke customer; tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b>MUA tidak hadir <span class="tag mute small">mediation</span></b></td><td>Catat hasil menghubungi MUA</td><td>Tiket <code>mediasi</code>; <code>state</code> mencatat tidak merespons, konfirmasi tidak hadir, atau terlambat.</td></tr><tr><td class="nowrap"><b></b></td><td>Full refund</td><td>Booking <code>cancelled</code> dengan <code>cancelReason</code> <code>cs-noshow</code>, <code>paymentStatus</code> <code>refund</code>; tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b></b></td><td>MUA pengganti</td><td>Booking memakai MUA baru; <code>replacedFrom</code> menyimpan nama MUA asli; tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b></b></td><td>MUA sudah tiba (hanya bila terlambat)</td><td>Tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b></b></td><td>Centang teruskan ke Tim Quality &amp; Compliance</td><td>Catatan internal; status tiket tidak berubah.</td></tr><tr><td class="nowrap"><b>Pembatalan &amp; reschedule <span class="tag mute small">mediation</span></b></td><td>Ajukan jadwal baru ke MUA</td><td>Tiket <code>mediasi</code>; usulan jadwal tercatat.</td></tr><tr><td class="nowrap"><b></b></td><td>MUA setuju, terapkan</td><td>Tanggal dan sesi booking berubah; <code>rescheduleFee</code> dan <code>rescheduleHistory</code> bertambah dengan <code>by</code> bernilai <code>cs</code>; tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b></b></td><td>MUA menolak</td><td>Penolakan dicatat; CS mengajukan jadwal lain atau memproses pembatalan.</td></tr><tr><td class="nowrap"><b></b></td><td>Batalkan booking sesuai SOP</td><td>Booking <code>cancelled</code> dengan <code>paymentStatus</code> <code>refund</code>, <code>forfeited</code>, atau <code>none</code>; tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b>Komplain kualitas <span class="tag mute small">mediation</span></b></td><td>Centang tiga pemeriksaan awal</td><td>Tiket <code>diproses</code>; bukti, perbandingan portofolio, dan klarifikasi MUA tercatat.</td></tr><tr><td class="nowrap"><b></b></td><td>Eskalasi ke Tim Quality &amp; Compliance</td><td>Tiket <code>dieskalasi</code>; penetapan sanksi bukan wewenang CS.</td></tr><tr><td class="nowrap"><b>Konsultasi makeup <span class="tag mute small">outscope</span></b></td><td>Arahkan ke MUA lewat chat</td><td>Tiket <code>selesai</code>.</td></tr><tr><td class="nowrap"><b>Transaksi di luar aplikasi <span class="tag mute small">outscope</span></b></td><td>Kirim panduan pelaporan; opsional teruskan akun ke Tim Trust &amp; Safety</td><td>Balasan terkirim; tiket <code>selesai</code>; penerusan dicatat sebagai catatan internal.</td></tr><tr><td class="nowrap"><b>Kompensasi <span class="tag mute small">outscope</span></b></td><td>Beri voucher Rp 50.000 atau Rp 100.000, atau jelaskan batas kompensasi</td><td>Voucher <code>KOMPEN-xxxx</code> diterbitkan untuk customer pelapor dan <code>voucherCode</code> terisi; tiket <code>selesai</code>.</td></tr></tbody></table></div></section>
+<section class="card" id="ssd-12"><h3 class="ssd"><span class="num">SSD-12</span>Menyelesaikan Layanan, Pelunasan, dan Pencairan <span class="tag ok">Dirapikan</span></h3><div class="meta"><p><b>Aktor:</b> MUA, Customer, Payment Gateway</p><p><b>Prasyarat:</b> Booking DP sudah dibayar (status accepted atau upcoming) dan layanan telah dilaksanakan.</p><p><b>Hasil:</b> Layanan selesai, pelunasan terbayar, dan dana dicairkan ke MUA setelah dipotong komisi 10%.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor M as MUA
+  actor C as Customer
+  actor G as Payment Gateway
+  participant S as Sistem Maison Mone
+  M->>S: klik Selesaikan Layanan (DP sudah dibayar)
+  S->>S: status completed
+  C->>S: klik Bayar Pelunasan
+  S-->>C: halaman pelunasan (sisa = harga layanan dikurangi DP setelah potongan biaya reschedule)
+  C->>G: bayar sisa pelunasan
+  G->>S: notifikasi pembayaran berhasil
+  S->>S: paymentStatus paid
+  S->>S: dana escrow dilepas, komisi platform 10% dipotong, sisanya dicairkan ke MUA
+  S-->>C: pelunasan selesai dan invoice MM-kode-booking-FULL
+  S-->>M: pendapatan bersih tercatat sebagai dana yang sudah dicairkan</pre><ul class="notes"><li>Komisi 10% dihitung dari harga layanan penuh, bukan dari DP. Dana baru tercatat “sudah dicairkan” setelah <code>paymentStatus</code> bernilai <code>paid</code>.</li><li>Di prototipe, tombol Selesaikan Layanan hanya muncul bila DP sudah dibayar, dan tombol Bayar Pelunasan muncul setelah layanan ditandai selesai.</li></ul></section>
+<section class="card" id="ssd-13"><h3 class="ssd"><span class="num">SSD-13</span>Registrasi Customer dan Pengajuan Verifikasi MUA <span class="tag info">Baru</span></h3><div class="meta"><p><b>Aktor:</b> Calon pengguna</p><p><b>Prasyarat:</b> Pengguna belum memiliki akun.</p><p><b>Hasil:</b> Akun customer dibuat dan masuk ke katalog, atau pengajuan MUA tersimpan dengan status pending.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor P as Calon pengguna
+  participant S as Sistem Maison Mone
+  P->>S: pilih daftar akun (Customer atau MUA)
+  alt daftar Customer
+    P->>S: isi nama lengkap, email, password, dan nomor HP
+    P->>S: klik Buat Akun
+    S-->>P: masuk ke katalog (customer-dashboard)
+    Note over S: prototipe belum memeriksa email dan tidak menyimpan data pendaftar
+  else daftar MUA
+    P->>S: isi data diri (nama, email, password minimal 6 karakter, nomor HP, kota)
+    P->>S: unggah foto KTP dan sertifikat (file, nama, penerbit, tahun)
+    P->>S: pilih lokasi kerja (studio atau home service, alamat studio, area layanan)
+    P->>S: unggah portofolio (maksimal 9 foto)
+    P->>S: centang persetujuan S&K dan peringatan transaksi luar aplikasi
+    S-->>P: daftar bagian yang belum lengkap, tombol kirim aktif bila sudah lengkap
+    P->>S: klik Ajukan Verifikasi
+    S->>S: simpan pengajuan dengan verificationStatus pending
+    S-->>P: halaman status verifikasi (Menunggu Verifikasi)
+  end</pre><ul class="notes"><li>Validasi formulir MUA di prototipe: password minimal 6 karakter, alamat studio minimal 8 karakter, minimal satu area untuk home service, portofolio maksimal 9 foto, dan dua centang persetujuan wajib.</li><li>Prototipe tidak memeriksa keunikan email dan tidak menyimpan data pendaftar; yang berubah hanya status verifikasi menjadi <code>pending</code>. Pemeriksaan email terdaftar merupakan rancangan sistem nyata (<code>email</code> bertanda <code>UK</code>).</li></ul></section>
+<section class="card" id="ssd-14"><h3 class="ssd"><span class="num">SSD-14</span>Menyetujui atau Menolak Verifikasi MUA <span class="tag info">Baru</span></h3><div class="meta"><p><b>Aktor:</b> Tim Verifikasi, MUA</p><p><b>Prasyarat:</b> Terdapat pengajuan verifikasi MUA berstatus pending.</p><p><b>Hasil:</b> verificationStatus menjadi approved atau rejected, dan halaman status MUA ikut berubah.</p></div><pre class="mermaid">sequenceDiagram
+  autonumber
+  actor V as Tim Verifikasi
+  actor M as MUA
+  participant S as Sistem Maison Mone
+  V->>S: buka pengajuan verifikasi MUA berstatus pending
+  S-->>V: data diri, KTP, sertifikat, lokasi kerja, portofolio, dan persetujuan
+  alt disetujui
+    V->>S: setujui verifikasi
+    S->>S: verificationStatus approved, badge Verified aktif
+    S-->>M: halaman Selamat, kamu terverifikasi dan tombol Masuk ke Dashboard MUA
+  else ditolak
+    V->>S: tolak verifikasi beserta alasan
+    S->>S: verificationStatus rejected
+    S-->>M: halaman Verifikasi Ditolak dan tombol Ajukan Ulang
+  end</pre><ul class="notes"><li>Di prototipe, perubahan status dilakukan lewat sakelar demo (Ubah ke Approved dan Ubah ke Rejected). Halaman peninjauan oleh tim verifikasi pada diagram ini merupakan rancangan.</li><li>Alasan penolakan belum disimpan; halaman penolakan menampilkan daftar kemungkinan alasan yang bersifat tetap.</li></ul></section>
+<section class="card" id="catatan"><p class="eyebrow">03 &#10022; Catatan Batas</p><p class="statement">Prototipe vs sistem nyata.</p><ul class="rules"><li>Prototipe tidak memiliki <b>persistensi dan autentikasi</b>: seluruh data tersimpan di memori dan hilang saat halaman dimuat ulang, login menerima isian apa pun, dan tidak ada sesi. Validasi kredensial, penyimpanan akun, dan sesi login merupakan rancangan sistem nyata.</li><li><b>Payment gateway disimulasikan</b> dengan tombol demo. Pada SSD, gateway digambarkan sebagai aktor eksternal dan setiap transaksi dimodelkan oleh entitas rancangan <b>PEMBAYARAN</b>.</li><li>Prototipe <b>tidak memiliki notifikasi</b>. Perubahan status hanya terlihat pada dashboard dan daftar booking, sehingga SSD tidak menggambar notifikasi.</li><li>Verifikasi MUA di prototipe memakai <b>sakelar demo</b>; peninjauan oleh tim verifikasi (SSD-14) merupakan rancangan.</li><li>Balasan chat di prototipe bersifat otomatis setelah 1,8 detik, dan status baca masih statis. SSD tetap memodelkan MUA sebagai aktor pengirim pesan.</li><li><code>rating</code> dan <code>reviewCount</code> adalah angka statis pada data contoh; prototipe tidak menyimpan data ulasan. Sesi terisi dihitung dari booking aktif, bukan dari tabel slot.</li><li>Entitas dan atribut bertanda <span class="tag info small">rancangan</span> melengkapi data yang dibutuhkan sistem nyata tetapi belum disimpan prototipe: <b>PEMBAYARAN</b>, <b>VOUCHER</b>, <b>PENCAIRAN</b>, kata sandi tiap akun, keunikan email, dan petugas penangan tiket. Rekening pencairan MUA belum ada di prototipe (hanya disebut di Syarat &amp; Ketentuan).</li></ul></section>
+<section class="card" id="revisi"><p class="eyebrow">04 &#10022; Catatan Revisi</p><p class="statement">Apa yang berubah dari dokumen versi awal, dan mengapa.</p><p>Dokumen versi awal disusun dari prototipe V1. Revisi ini mengikuti hasil audit terhadap prototipe final: setiap selisih data dan alur diperbaiki, skenario yang belum digambar ditambahkan, dan kekuatan dokumen versi kelompok (cakupan skenario serta model pembayaran, voucher, dan pencairan) digabungkan dengan tetap memakai notasi <i>black-box</i> dan tipe data dari dokumen awal. Rincian audit ada pada <a href="audit-erd-ssd-kelompok.html#tindak">laporan hasil audit</a>.</p><div class="tw"><table><thead><tr><th>Bagian</th><th>Versi awal</th><th>Revisi ini</th></tr></thead><tbody><tr><td class="nowrap"><b>Acuan dokumen</b></td><td>Prototipe V1 (<code>backup/insyaallah-final-V1-original.html</code>).</td><td>Prototipe final (<code>insyaallah final.html</code>, 9 Des 2026).</td></tr><tr><td class="nowrap"><b>MUA</b></td><td>Tanpa lokasi kerja dan tanpa data pendaftaran.</td><td>Bertambah <code>studioService</code>, <code>homeService</code>, <code>studioAddress</code>, <code>serviceAreas</code>, <code>ktpPhoto</code>, <code>termsAgreed</code>, <code>offAppDisclaimerAgreed</code>.</td></tr><tr><td class="nowrap"><b>SERTIFIKAT</b></td><td>Satu MUA memiliki banyak sertifikat (1 ke banyak).</td><td>Satu MUA tepat satu sertifikat (1 ke 1), ditambah berkas unggahan.</td></tr><tr><td class="nowrap"><b>BOOKING</b></td><td>13 atribut; <code>paymentStatus</code> 4 nilai; <code>location</code> satu string; tenggat tidak disimpan.</td><td>24 atribut; <code>paymentStatus</code> 9 nilai; bertambah <code>requestDeadline</code>, <code>paymentDeadline</code>, <code>durationH</code>, <code>locationType</code>, <code>locationCity</code>, <code>cancelReason</code>, <code>cancelledAt</code>, <code>refundAmount</code>, <code>forfeitAmount</code>, <code>rescheduleFee</code>, <code>replacedFrom</code>.</td></tr><tr><td class="nowrap"><b>RESCHEDULE</b></td><td>Tidak ada; riwayat hanya tersirat di <code>booking</code>.</td><td>Entitas baru dari <code>rescheduleHistory[]</code>, lengkap dengan tier, pihak yang mengubah, dan biaya.</td></tr><tr><td class="nowrap"><b>KONVERSASI</b></td><td>3 atribut, tanpa customer; wajib terkait booking.</td><td>9 atribut; <code>bookingId</code> menjadi opsional karena chat dapat dimulai dari profil MUA.</td></tr><tr><td class="nowrap"><b>TIKET_CS</b></td><td>Kategori 7 nilai, status 4 nilai, tanpa <code>state</code>, lampiran multivalue.</td><td>Kategori 9 nilai, status 5 nilai, bertambah <code>state</code>; lampiran menjadi entitas LAMPIRAN_TIKET.</td></tr><tr><td class="nowrap"><b>TIMELINE_TIKET</b></td><td>Pengirim <code>by</code> 3 nilai.</td><td>Bertambah <code>internal</code> untuk catatan internal CS.</td></tr><tr><td class="nowrap"><b>CS_STAFF</b></td><td>Berdiri sendiri tanpa relasi.</td><td>Berelasi dengan tiket melalui <code>staff_id</code> (rancangan).</td></tr><tr><td class="nowrap"><b>Entitas rancangan</b></td><td>Pembayaran, voucher, dan pencairan tidak dimodelkan.</td><td>Tiga entitas baru: PEMBAYARAN, VOUCHER, PENCAIRAN.</td></tr><tr><td class="nowrap"><b>Relasi</b></td><td>Semua relasi wajib.</td><td>Tujuh relasi yang datanya boleh kosong digambar opsional: booking&ndash;percakapan, booking&ndash;tiket, voucher&ndash;pembayaran, tiket&ndash;voucher, tiket&ndash;petugas, booking&ndash;pencairan, dan customer&ndash;voucher.</td></tr><tr><td class="nowrap"><b>Aturan bisnis</b></td><td>Tenggat 6 jam dihitung saat berjalan, tidak disimpan.</td><td>Tenggat tersimpan sebagai kolom dan diperiksa setiap detik; komisi dihitung dari harga layanan.</td></tr><tr><td class="nowrap"><b>SSD-1 Login</b></td><td>Menggambar validasi kredensial dan langsung masuk dashboard.</td><td>Mengikuti prototipe (tanpa validasi); MUA diarahkan ke halaman verifikasi lebih dulu; ditambah lupa password dan keluar.</td></tr><tr><td class="nowrap"><b>SSD-4 Respons MUA</b></td><td>Mengirim notifikasi ke customer; nilai status saat menerima dan menolak belum dituliskan.</td><td>Nilai status yang ditulis saat menerima dan menolak dituliskan; tombol Terima dinonaktifkan saat bentrok; notifikasi dihapus.</td></tr><tr><td class="nowrap"><b>SSD-5 dan SSD-6</b></td><td>Memakai <code>payment_deadline</code>, <code>acceptDeadline</code>, dan status <code>expired</code>.</td><td>Memakai <code>requestDeadline</code> dan <code>paymentDeadline</code>; hasil timeout berstatus <code>cancelled</code> dengan <code>paymentStatus</code> <code>none</code> atau <code>expired</code>.</td></tr><tr><td class="nowrap"><b>SSD-7 dan SSD-8</b></td><td>Belum menyebut status yang boleh diubah dan persetujuan biaya.</td><td>Menyebut status yang boleh, persetujuan biaya reschedule, dan rumus refund dikurangi biaya reschedule.</td></tr><tr><td class="nowrap"><b>SSD-10 Tiket</b></td><td>7 kategori; satu entri timeline awal.</td><td>9 kategori; konsultasi makeup tidak membuat tiket; validasi formulir; dua entri timeline awal.</td></tr><tr><td class="nowrap"><b>SSD-11 SOP CS</b></td><td>Ranah outscope hanya mengirim panduan; mediasi digambar ringkas.</td><td>SOP tiap kategori dilengkapi: refund penuh, MUA pengganti, mediasi reschedule, pemeriksaan keluhan, voucher kompensasi, dan penerusan ke tim terkait.</td></tr><tr><td class="nowrap"><b>SSD-12 Penyelesaian</b></td><td>Urutan layanan selesai dan pelunasan dicampur.</td><td>Urutan diluruskan: Selesaikan Layanan, lalu Bayar Pelunasan; komisi 10% dari harga layanan.</td></tr><tr><td class="nowrap"><b>SSD-13 dan SSD-14</b></td><td>Tidak ada.</td><td>Skenario baru: registrasi customer dan pengajuan verifikasi MUA, serta penyetujuan verifikasi.</td></tr></tbody></table></div></section>
+</main>
+<footer><span class="star">&#10022;</span> Maison Mone — ERD dan SSD &#183; disusun dari prototipe final (insyaallah final.html, 9 Des 2026) &#183; revisi Desember 2026 <span class="star">&#10022;</span></footer>
+<script>(function () {
+  var bar = document.querySelector('.progress');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  var strip = document.querySelector('.nav__links');
+  function fade() {
+    strip.classList.toggle('end', strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2);
+  }
+  if (strip) {
+    strip.addEventListener('scroll', fade, { passive: true });
+    addEventListener('resize', fade);
+    fade();
+  }
+
+  var links = [].slice.call(document.querySelectorAll('.nav a[data-sec]'));
+  var bySec = {};
+  links.forEach(function (a) {
+    var k = a.getAttribute('data-sec');
+    (bySec[k] = bySec[k] || []).push(a);
+  });
+  function activate(id) {
+    links.forEach(function (a) { a.classList.remove('on'); });
+    (bySec[id] || []).forEach(function (a) { a.classList.add('on'); });
+    var hit = bySec[id] && bySec[id][0];
+    if (hit && strip) {
+      var sr = strip.getBoundingClientRect();
+      var hr = hit.getBoundingClientRect();
+      strip.scrollLeft = strip.scrollLeft + (hr.left - sr.left) - (strip.clientWidth - hr.width) / 2;
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) activate(en.target.id); });
+    }, { rootMargin: '-12% 0px -72% 0px' });
+    Object.keys(bySec).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  // zoom tiap tampilan ERD (ukuran asli = 100%)
+  var LEVELS = [0.4, 0.5, 0.6, 0.75, 0.9, 1, 1.25, 1.5, 2];
+  document.querySelectorAll('.erdview').forEach(function (view) {
+    var pre = view.querySelector('pre.erd');
+    var label = view.querySelector('.zoomval');
+    var fitBtn = view.querySelector('[data-zoom="fit"]');
+    var z = 1;
+    function apply() {
+      pre.classList.remove('fit');
+      pre.style.setProperty('--z', z);
+      label.textContent = Math.round(z * 100) + '%';
+    }
+    view.querySelector('[data-zoom="out"]').addEventListener('click', function () {
+      z = LEVELS[Math.max(0, LEVELS.indexOf(z) - 1)];
+      apply();
+    });
+    view.querySelector('[data-zoom="in"]').addEventListener('click', function () {
+      z = LEVELS[Math.min(LEVELS.length - 1, LEVELS.indexOf(z) + 1)];
+      apply();
+    });
+    fitBtn.addEventListener('click', function () {
+      var fit = pre.classList.toggle('fit');
+      fitBtn.textContent = fit ? 'Ukuran asli' : 'Pas lebar';
+      label.textContent = fit ? 'pas' : Math.round(z * 100) + '%';
+    });
+  });
+
+  // Diagram selesai dirender setelah browser menggulir ke anchor, sehingga targetnya bergeser; gulir diulang setelah render selesai.
+  function landOnHash() {
+    if (location.hash.length < 2) return;
+    var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+  document.addEventListener('mermaid:done', landOnHash);
+  if (window.__mermaidDone) landOnHash();
+})();
+</script>
+</body>
+</html>
